@@ -6,6 +6,15 @@
 <meta name="description" content="Catherine Muigai’s selected work in data analysis, reporting, and support operations.">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#101221">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catherine Muigai | Data analysis and operations">
+<meta property="og:description" content="Selected work in reporting, data quality and operations: live demos, case studies and source code.">
+<meta property="og:url" content="https://catherinemuigai.github.io/">
+<meta property="og:image" content="https://catherinemuigai.github.io/portfolio-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Catherine Muigai, data analysis and operations in Kenya.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle fill='%23101221' cx='18' cy='18' r='18'/%3E%3Ctext x='18' y='23' text-anchor='middle' font-family='sans-serif' font-size='15' font-weight='700' fill='%23baffce'%3ECM%3C/text%3E%3C/svg%3E">
 <title>Catherine Muigai | Data analysis and operations in Kenya</title>
 <style>
@@ -37,6 +46,23 @@ h1{font-size:clamp(3.15rem,7.55vw,6.55rem);letter-spacing:-.065em;line-height:1}
 @media(max-width:34rem){.wrap{padding-inline:1.1rem}.nav{gap:.4rem}.navlinks{gap:.85rem}.navlinks a{font-size:.84rem}.brand{gap:.45rem}.stamp{width:1.65rem}.stamp span{font-size:.52rem}.hero-inner{padding-block:2.45rem;gap:2rem}.kicker{font-size:.77rem;letter-spacing:.09em}.hero-inner>div>.actions{font-size:.9rem}.spotlight{padding:1.15rem}.spotlight .kicker{font-size:.71rem}.spotlight p:not(.kicker){font-size:.94rem}.trend svg text{font-size:16px}.trend figcaption span{font-size:.72rem}.trend{margin-block:1rem}.actions{font-size:.94rem}.spotlight .button{padding-inline:.72rem}.figure strong{font-size:2.6rem}}
 @media(max-width:23rem){.stamp{display:none}.brand,.navlinks a{font-size:.8rem}.navlinks{gap:.63rem}.hero-inner>div>.actions,.spotlight .actions{gap:.85rem}.button{padding-inline:.72rem}.spotlight{padding:.95rem}.trend svg text{font-size:17px}}
 @media print{body{background:white;color:#141625}*{print-color-adjust:exact}.hero,.featured,.case,.figure,.spotlight,.about{background:white;color:#141625;box-shadow:none}p,span,a,figcaption,strong{color:#161936!important}svg text{fill:#161936}svg polyline{stroke:#134931}svg circle{fill:#134931}.nav,.skip{display:none}article,figure,.spotlight{break-inside:avoid}}
+
+/* Editorial project feature and keyboard-friendly evidence disclosure. */
+.section .section-intro{margin:-.75rem 0 1.55rem;color:var(--muted);max-width:49ch}
+.soko{display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;margin-bottom:1rem;border:1px solid #474969;border-radius:1rem;background:#191d32}
+.soko-copy,.soko-proof{padding:clamp(1.15rem,3.4vw,2rem)}
+.soko-copy>p:not(.kicker){color:var(--muted);margin-top:.85rem;max-width:47ch}
+.soko-proof{background:#22263f;border-left:1px solid #474969;display:flex;flex-direction:column;justify-content:center}
+.soko-proof .kicker{font-size:.73rem;margin-bottom:.8rem}
+.two-quotes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:0 0 .8rem}
+.two-quotes div{padding:.55rem .65rem;border-radius:.5rem;background:#171a2d;border:1px solid #424665;min-width:0}
+.two-quotes dt{color:var(--muted);font-size:.78rem}.two-quotes dd{margin:0;color:var(--mint);font-size:clamp(.93rem,2.05vw,1.35rem);font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+.soko-proof p:not(.kicker),.workings p{color:var(--muted);font-size:.9rem}.soko .actions{margin-top:1.1rem;align-items:center}
+.workings{margin-top:.9rem;border-top:1px solid #474969;padding-top:.65rem}.workings summary{cursor:pointer;color:var(--mint);font-weight:650}.workings p{margin-top:.5rem}
+.soko-copy .actions,.feature-copy .actions{gap:.5rem 1.1rem}
+.navlinks a,.actions a,.workings summary{min-height:24px;display:inline-flex;align-items:center}
+@media(max-width:51rem){.soko{grid-template-columns:1fr}.soko-proof{border-left:0;border-top:1px solid #474969}}
+@media print{.soko,.soko-proof,.two-quotes div{background:white;color:#141625}.two-quotes dd,.two-quotes dt,.workings p,.workings summary{color:#141625!important}}
 </style>
 </head>
 <body>
@@ -45,7 +71,7 @@ h1{font-size:clamp(3.15rem,7.55vw,6.55rem);letter-spacing:-.065em;line-height:1}
 <main id="main">
 <section class="hero" aria-labelledby="name"><div class="wrap hero-inner"><div>
 <p class="kicker">Data analysis &amp; operations · Kenya</p><h1 id="name">Catherine <span>Muigai</span></h1>
-<p class="intro">I use Excel, SQL and Python to check records, reconcile totals and show which cases need a closer look.</p>
+<p class="intro">I use Excel, SQL and Python to check records, reconcile totals and show what needs a closer look.</p>
 <div class="actions"><a class="button" href="#work">See selected work</a><a class="plain" href="https://www.linkedin.com/in/catherine-m-3363943b5/">Connect on LinkedIn</a></div>
 </div><aside class="spotlight" aria-labelledby="tracker-title">
 <p class="kicker">Live demo · Python &amp; Streamlit</p>
@@ -73,12 +99,22 @@ h1{font-size:clamp(3.15rem,7.55vw,6.55rem);letter-spacing:-.065em;line-height:1}
 <div class="actions"><a class="button" href="https://cate-kenya-inflation.streamlit.app/">Open live dashboard</a><a class="plain" href="https://github.com/CatherineMuigai/kenya-inflation-tracker">View the code</a></div>
 </aside></div></section>
 <section id="work" class="section" aria-labelledby="work-title"><div class="wrap">
-<p class="kicker">Selected work</p><h2 id="work-title">Which records need a second look?</h2>
+<p class="kicker">Selected work</p><h2 id="work-title">From a question to a decision.</h2>
+<p class="section-intro">Compare costs, trace unmatched credits, and turn messy records into a review queue.</p>
+<article class="soko" aria-labelledby="soko-title">
+<div class="soko-copy"><p class="kicker">Market data · Python &amp; Streamlit</p><h3 id="soko-title">Soko Ledger</h3>
+<p>Which market is cheaper once you pay for the trip? Compare the same stock list in two markets using historical World Food Programme observations or your own quotes.</p>
+<p>The app converts package sizes to KSh per kilo. If either market is missing a price for the chosen basket, it won’t name a winner.</p>
+<div class="actions"><a class="button" href="https://cate-soko-ledger.streamlit.app/">Try Soko Ledger</a><a class="plain" href="https://github.com/CatherineMuigai/soko-ledger">See the code and data notes</a></div></div>
+<div class="soko-proof"><p class="kicker">Worked example · Fictional prices</p><dl class="two-quotes"><div><dt>Market A, with trip</dt><dd>KSh 815</dd></div><div><dt>Market B, with trip</dt><dd>KSh 901</dd></div></dl>
+<p>Market B’s food costs less, but Market A saves <strong>KSh 86</strong> after transport.</p>
+<details class="workings"><summary>See the calculation</summary><p>The same basket is maize, beans and potatoes. A: KSh 755 for food + KSh 60 travel. B: KSh 681 for food + KSh 220 travel. At KSh 134 for B’s trip, the totals tie. Historical observations are not today’s prices.</p></details></div>
+</article>
 <article class="featured">
 <div class="feature-copy"><p class="kicker">Finance operations · Python &amp; SQLite</p><h3>Retail cancellation audit</h3>
 <p>This project matches cancellation lines to earlier sales in a public retail dataset. It ranks the remaining credits by value so a reviewer can start with the largest items.</p>
 <p>Two fee entries made up just over half the unresolved value. I’d check how those fees were posted first. An unmatched credit alone doesn’t prove a refund was wrong.</p>
-<div class="actions"><a href="https://github.com/CatherineMuigai/retail-returns-audit/blob/main/reports/audit.md">Read the audit brief</a><a href="https://github.com/CatherineMuigai/retail-returns-audit">View the code</a></div></div>
+<details class="workings"><summary>How the match works</summary><p>The rule looks for an earlier sale with the same buyer key, item, country and price. Each match uses up the available units. Candidate matches are review evidence, not proof of a cash refund.</p></details><div class="actions"><a href="https://github.com/CatherineMuigai/retail-returns-audit/blob/main/reports/audit.md">Read the audit brief</a><a href="https://github.com/CatherineMuigai/retail-returns-audit">View the code</a></div></div>
 <figure class="figure"><strong>£26,670.88</strong><figcaption>Unresolved cancellation credit value, November 2011 retail dataset.</figcaption>
 <div class="bars" aria-label="Breakdown of unresolved credit value">
 <div class="barline"><span>Missing buyer reference · £18,330.44</span><i style="--w:68.73%" aria-hidden="true"></i></div>
