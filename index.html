@@ -63,6 +63,11 @@ h1{font-size:clamp(3.15rem,7.55vw,6.55rem);letter-spacing:-.065em;line-height:1}
 .navlinks a,.actions a,.workings summary{min-height:24px;display:inline-flex;align-items:center}
 @media(max-width:51rem){.soko{grid-template-columns:1fr}.soko-proof{border-left:0;border-top:1px solid #474969}}
 @media print{.soko,.soko-proof,.two-quotes div{background:white;color:#141625}.two-quotes dd,.two-quotes dt,.workings p,.workings summary{color:#141625!important}}
+.settlement-snapshot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.64rem;margin:1.15rem 0 .7rem}
+.settlement-snapshot div{border:1px solid var(--line);border-radius:.55rem;background:#111629;padding:.68rem .75rem}
+.settlement-snapshot dt{font-size:.8rem;color:var(--muted)}
+.settlement-snapshot dd{margin:0;color:var(--mint);font-size:clamp(1.15rem,2.3vw,1.55rem);font-weight:760;line-height:1.3;font-variant-numeric:tabular-nums}
+.spotlight .desk-note{font-size:.88rem;margin-bottom:1rem}.inflation{margin-top:1rem}.inflation .trend{margin:0}.inflation .trend figcaption{margin-top:0}
 </style>
 </head>
 <body>
@@ -73,34 +78,20 @@ h1{font-size:clamp(3.15rem,7.55vw,6.55rem);letter-spacing:-.065em;line-height:1}
 <p class="kicker">Data analysis &amp; operations · Kenya</p><h1 id="name">Catherine <span>Muigai</span></h1>
 <p class="intro">I use Excel, SQL and Python to check records, reconcile totals and show what needs a closer look.</p>
 <div class="actions"><a class="button" href="#work">See selected work</a><a class="plain" href="https://www.linkedin.com/in/catherine-m-3363943b5/">Connect on LinkedIn</a></div>
-</div><aside class="spotlight" aria-labelledby="tracker-title">
-<p class="kicker">Live demo · Python &amp; Streamlit</p>
-<h2 id="tracker-title">Kenya Inflation Tracker</h2>
-<p>How fast are prices rising? Compare Kenya’s headline rate with price changes across 13 spending categories.</p>
-<figure class="trend">
-<figcaption>Annual inflation <span>KNBS · Nov 2025 – Nov 2026</span></figcaption>
-<svg viewBox="0 0 430 199" role="img" aria-labelledby="cpi-title cpi-desc" xmlns="http://www.w3.org/2000/svg">
-<title id="cpi-title">Annual inflation in Kenya rose from 4.5% to 7.6% over a year.</title>
-<desc id="cpi-desc">Monthly observations from the Kenya National Bureau of Statistics. 2025-11 4.5%, 2025-12 4.5%, 2026-01 4.4%, 2026-02 4.3%, 2026-03 4.4%, 2026-04 5.6%, 2026-05 6.7%, 2026-06 6.4%, 2026-07 6.5%, 2026-08 6.6%, 2026-09 6.8%, 2026-10 7.3%, 2026-11 7.6%.</desc>
-<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#baffce" stop-opacity=".22"/><stop offset="1" stop-color="#baffce" stop-opacity=".01"/></linearGradient></defs>
-<g fill="#c6c9e0" font-size="13" font-family="system-ui, sans-serif">
-<path d="M40 20H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="25">8%</text>
-<path d="M40 56H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="61">7%</text>
-<path d="M40 92H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="97">6%</text>
-<path d="M40 128H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="133">5%</text>
-<path d="M40 164H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="169">4%</text>
-<text x="40" y="189">Nov ’25</text><text x="220" text-anchor="middle" y="189">May ’26</text><text x="400" y="189" text-anchor="end">Nov ’26</text>
-</g>
-<polygon points="40,164 40,146 70,146 100,150 130,153 160,150 190,106 220,67 250,78 280,74 310,70 340,63 370,45 400,34 400,164" fill="url(#wash)"/>
-<polyline stroke="#baffce" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none" points="40,146 70,146 100,150 130,153 160,150 190,106 220,67 250,78 280,74 310,70 340,63 370,45 400,34"/>
-<g fill="#baffce"><circle cx="40" cy="146" r="5"/><circle cx="70" cy="146" r="3"/><circle cx="100" cy="150" r="3"/><circle cx="130" cy="153" r="3"/><circle cx="160" cy="150" r="3"/><circle cx="190" cy="106" r="3"/><circle cx="220" cy="67" r="5"/><circle cx="250" cy="78" r="3"/><circle cx="280" cy="74" r="3"/><circle cx="310" cy="70" r="3"/><circle cx="340" cy="63" r="3"/><circle cx="370" cy="45" r="3"/><circle cx="400" cy="34" r="5"/></g>
-<g font-family="system-ui, sans-serif" fill="#baffce" font-weight="700" font-size="17"><text x="40" y="131">4.5%</text><text x="422" y="16" text-anchor="end">7.6%</text></g>
-</svg></figure>
-<div class="actions"><a class="button" href="https://cate-kenya-inflation.streamlit.app/">Open live dashboard</a><a class="plain" href="https://github.com/CatherineMuigai/kenya-inflation-tracker">View the code</a></div>
+</div><aside class="spotlight" aria-labelledby="desk-title">
+<p class="kicker">Start here · Python reconciliation</p>
+<h2 id="desk-title">Settlement Desk</h2>
+<p>Where did the till total and the payout file diverge? Follow a fictional shop’s batch from fees and split payments to the rows a reviewer needs to investigate.</p>
+<dl class="settlement-snapshot" aria-label="Worked example in Kenyan shillings">
+<div><dt>Linked to known sales</dt><dd>KSh 2,120</dd></div>
+<div><dt>Payout with no sale</dt><dd>KSh 50</dd></div>
+</dl>
+<p class="desk-note">Links are made by reference, never by amount alone. The engine runs locally as a command-line tool.</p>
+<div class="actions"><a class="button" href="./settlement-desk/">Read the case study</a><a class="plain" href="https://github.com/CatherineMuigai/catherinemuigai.github.io/tree/main/settlement-desk">View the source</a></div>
 </aside></div></section>
 <section id="work" class="section" aria-labelledby="work-title"><div class="wrap">
 <p class="kicker">Selected work</p><h2 id="work-title">From a question to a decision.</h2>
-<p class="section-intro">Compare costs, trace unmatched credits, and turn messy records into a review queue.</p>
+<p class="section-intro">Compare costs, trace unmatched credits and see which records need a closer look.</p>
 <article class="soko" aria-labelledby="soko-title">
 <div class="soko-copy"><p class="kicker">Market data · Python &amp; Streamlit</p><h3 id="soko-title">Soko Ledger</h3>
 <p>Which market is cheaper once you pay for the trip? Compare the same stock list in two markets using historical World Food Programme observations or your own quotes.</p>
@@ -122,12 +113,35 @@ h1{font-size:clamp(3.15rem,7.55vw,6.55rem);letter-spacing:-.065em;line-height:1}
 <div class="barline"><span>Insufficient earlier units · £215.34</span><i style="--w:.81%" aria-hidden="true"></i></div>
 </div></figure>
 </article>
+<article class="featured inflation" aria-labelledby="tracker-title">
+<div class="feature-copy"><p class="kicker">Public data · Python &amp; Streamlit</p><h3 id="tracker-title">Kenya Inflation Tracker</h3>
+<p>Compare the headline rate with price changes across 13 spending categories. This is a KNBS snapshot through November 2026, not a real-time feed.</p>
+<div class="actions"><a href="https://cate-kenya-inflation.streamlit.app/">Open the dashboard</a><a href="https://github.com/CatherineMuigai/kenya-inflation-tracker">Read the findings and source notes</a></div></div>
+<div class="figure"><figure class="trend">
+<figcaption>Annual inflation <span>KNBS · Nov 2025 – Nov 2026</span></figcaption>
+<svg viewBox="0 0 430 199" role="img" aria-labelledby="cpi-title cpi-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="cpi-title">Annual inflation in Kenya rose from 4.5% to 7.6% over a year.</title>
+<desc id="cpi-desc">Monthly observations from the Kenya National Bureau of Statistics. 2025-11 4.5%, 2025-12 4.5%, 2026-01 4.4%, 2026-02 4.3%, 2026-03 4.4%, 2026-04 5.6%, 2026-05 6.7%, 2026-06 6.4%, 2026-07 6.5%, 2026-08 6.6%, 2026-09 6.8%, 2026-10 7.3%, 2026-11 7.6%.</desc>
+<defs><linearGradient id="wash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#baffce" stop-opacity=".22"/><stop offset="1" stop-color="#baffce" stop-opacity=".01"/></linearGradient></defs>
+<g fill="#c6c9e0" font-size="13" font-family="system-ui, sans-serif">
+<path d="M40 20H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="25">8%</text>
+<path d="M40 56H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="61">7%</text>
+<path d="M40 92H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="97">6%</text>
+<path d="M40 128H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="133">5%</text>
+<path d="M40 164H400" stroke="#565575" stroke-dasharray="3 4"/><text x="0" y="169">4%</text>
+<text x="40" y="189">Nov ’25</text><text x="220" text-anchor="middle" y="189">May ’26</text><text x="400" y="189" text-anchor="end">Nov ’26</text>
+</g>
+<polygon points="40,164 40,146 70,146 100,150 130,153 160,150 190,106 220,67 250,78 280,74 310,70 340,63 370,45 400,34 400,164" fill="url(#wash)"/>
+<polyline stroke="#baffce" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" fill="none" points="40,146 70,146 100,150 130,153 160,150 190,106 220,67 250,78 280,74 310,70 340,63 370,45 400,34"/>
+<g fill="#baffce"><circle cx="40" cy="146" r="5"/><circle cx="70" cy="146" r="3"/><circle cx="100" cy="150" r="3"/><circle cx="130" cy="153" r="3"/><circle cx="160" cy="150" r="3"/><circle cx="190" cy="106" r="3"/><circle cx="220" cy="67" r="5"/><circle cx="250" cy="78" r="3"/><circle cx="280" cy="74" r="3"/><circle cx="310" cy="70" r="3"/><circle cx="340" cy="63" r="3"/><circle cx="370" cy="45" r="3"/><circle cx="400" cy="34" r="5"/></g>
+<g font-family="system-ui, sans-serif" fill="#baffce" font-weight="700" font-size="17"><text x="40" y="131">4.5%</text><text x="422" y="16" text-anchor="end">7.6%</text></g>
+</svg></figure></div>
+</article>
 <div class="secondary">
 <article class="case"><p class="kicker">Records quality · Excel</p><h3>Loan file quality review</h3><p>A filterable intake queue flags missing documents, conflicting dates, and duplicate references. <span class="stat">26 of 80 fictional records</span> needed follow-up. Some had more than one flag.</p><div class="actions"><a href="https://github.com/CatherineMuigai/loan-file-quality">Read the case study</a><a href="https://github.com/CatherineMuigai/loan-file-quality/blob/main/loan-intake-quality.xlsx">Open the workbook</a></div></article>
 <article class="case"><p class="kicker">Support operations · SQL &amp; Python</p><h3>ISP support shift report</h3><p>A shift handover built from simulated tickets. In the sample, <span class="stat">four active tickets</span> needed an overdue customer update. The queue separates who owns the technical fix from who follows up with the customer.</p><div class="actions"><a href="https://github.com/CatherineMuigai/isp-support-ops/blob/main/sample/shift-report.md">Read the shift report</a><a href="https://github.com/CatherineMuigai/isp-support-ops">View the project</a></div></article>
 </div>
-<details class="extra"><summary>More projects on Kenya’s electricity and banking sectors</summary><ul>
-<li><a href="./settlement-desk/">Settlement Desk</a> reconciles a fictional till and payout ledger, with row-level evidence and reproducible tests.</li>
+<details class="extra"><summary>More projects</summary><ul>
 <li><a href="./batch-desk/">Batch Desk</a> is a browser-only CSV intake demo. Its fictional sample shows why five records are ready and seven need review.</li>
 <li><a href="https://github.com/CatherineMuigai/kenya-electricity-mix/blob/main/reports/brief.md">Kenya Electricity Mix</a> compares the share of demand met by net imports with their share of demand growth.</li>
 <li><a href="https://github.com/CatherineMuigai/kenya-bank-loan-quality/blob/main/analysis/credit-quality-brief.md">Kenya Bank Loan Quality</a> looks at why the share of problem loans fell while the balance barely changed.</li>
