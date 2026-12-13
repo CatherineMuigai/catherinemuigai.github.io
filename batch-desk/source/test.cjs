@@ -1,0 +1,13 @@
+const t=require('node:test'), a=require('node:assert/strict'), fs=require('node:fs');
+const c=require('./core.cjs'), H='record_id,business_name,country,email\n';
+t('training sample reconciles 12 = 5 + 7',()=>{const r=c.checkCsv(fs.readFileSync(__dirname+'/sample.csv','utf8'));a.equal(r.total,12);a.equal(r.accepted.length,5);a.equal(r.held.length,7);a.equal(r.reasons,7);a.equal(r.accepted[0].row[1],'Miti, Tools')});
+t('quoted comma, CRLF, multiline and doubled quote',()=>a.deepEqual(c.parseCsv('\uFEFFx,y\r\n"a,""b","z\nz"\r\n'),[['x','y'],['a,"b','z\nz']]));
+t('broken CSV stops analysis',()=>{for(const s of ['a,"b','a,a"b','a,"b"t'])a.throws(()=>c.parseCsv(s),/quote/i)});
+t('required and repeated columns cannot silently pass',()=>{a.throws(()=>c.checkCsv('record_id,business_name\n'),/country/);a.throws(()=>c.checkCsv('record_id,record_id,country\n'),/repeated/)});
+t('header order, broad aliases, optional email and extra columns',()=>{const r=c.checkCsv('country,business_name,extra,record_id\n tanzania ,Demo   shop,Private memo,t001');a.deepEqual(r.accepted[0].row,['T001','Demo shop','TZ','']);a.equal(r.extraColumns,1);a.ok(!c.acceptedCsv(r).includes('Private memo'))});
+t('duplicate keys are scoped by country and all copies held',()=>{const r=c.checkCsv(H+'test,Shop,Kenya,\nTEST,,KE,\ntest,Shop,TZ,');a.equal(r.accepted.length,1);a.deepEqual(r.held.map(x=>x.issues),[['duplicate'],['empty_name','duplicate']]);a.equal(r.reasons,3)});
+t('malformed widths become a review item without shifting fields',()=>{const r=c.checkCsv(H+'t012,Shop,TZ\n');a.deepEqual(r.held[0].issues,['width'])});
+t('formula-like data is rejected and raw malformed values never enter the exceptions export',()=>{const r=c.checkCsv(H+'abcd,=DEMO(),KE,WRONG\n');a.deepEqual(r.held[0].issues,['formula','email']);a.ok(!/=DEMO|WRONG/.test(c.heldCsv(r)))});
+t('leading spreadsheet prefix variants are all held',()=>{for(const x of ['+','-','@','='])a.ok(c.checkCsv(H+'abcd,  '+x+'Example,KE,').held[0].issues.includes('formula'))});
+t('zero and extra column behavior, row cap, and empty records',()=>{a.equal(c.checkCsv(H).total,0);const r=c.checkCsv(H+'\nabcd,Shop,KE,\n');a.equal(r.ignored,1);a.equal(r.accepted[0].record,3);a.throws(()=>c.checkCsv(H+'abcd,Shop,KE,\n'.repeat(10001)),/10,000/)});
+t('exports quote fields and retain the schema on empty batches',()=>{a.equal(c.acceptedCsv(c.checkCsv(H)),H.replace('\n','\r\n'));a.equal(c.encodeCsv([['x','a"b','x,y']]),'x,"a""b","x,y"\r\n')});

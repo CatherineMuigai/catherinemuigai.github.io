@@ -1,0 +1,13 @@
+record_id,business_name,country,email
+k001,"Miti, Tools",Kenya,shop@example.test
+t001,Kivu Paper,TZ,
+b001,Hill Books,Burundi,orders@example.test
+out-42,Nyota Materials,KE,
+out-42,Tuli Market,Tanzania,
+k009,River Grocer,KE,
+K009,River Grocery,Kenya,
+k007,,KE,
+a008,Pillar Farm,XX,
+x!,Little Table,BI,
+t009,=Not an outlet,TZ,
+b011,Canopy Goods,BI,missing-at-symbol

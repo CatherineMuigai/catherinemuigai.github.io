@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Batch Desk | CSV import review</title>
+<style>
+:root{color-scheme:light;--ink:#1c2924;--muted:#465b52;--line:#cbd5ca;--green:#145a46;--paper:#faf8f0;--light:#fffdf7;--pale:#e3f0e8;--amber:#754319;--display:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#e8e4d8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,select,input{font:inherit}button,select{min-height:40px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--green)}:is(button,select,input,summary,a):focus-visible{outline:3px solid #176b86;outline-offset:3px}[hidden]{display:none!important}
+.shell{max-width:1160px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(16px,4.5vw,60px);box-shadow:0 0 50px #17252012}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:clamp(24px,5vw,55px);border-bottom:1px solid var(--line);padding-bottom:14px}.brand{font-weight:850;letter-spacing:-.04em}.stamp{font:700 .79rem ui-monospace,monospace;color:var(--green);letter-spacing:.05em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:clamp(16px,5vw,64px);margin-bottom:28px}.hero h1{font:700 clamp(2.8rem,8.3vw,6.05rem)/.93 var(--display);letter-spacing:-.065em;margin:8px 0 0}.hero p{margin:0;color:var(--muted);max-width:38ch;font-size:1.06rem}
+.intake,.result,.rules{background:var(--light);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;padding:clamp(14px,2.7vw,28px)}h2,h3{font-family:var(--display);line-height:1.13;margin:0 0 .8rem;letter-spacing:-.025em}h2{font-size:clamp(1.5rem,3vw,2.05rem)}h3{font-size:1.35rem}p{margin:.45rem 0 1rem}.plain{color:var(--muted);font-size:.94rem}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1rem}.button{border:1px solid #a8bbaf;border-radius:8px;background:#fffdf7;color:var(--ink);padding:.58rem .9rem;font-weight:700}.primary{background:var(--green);color:#fff;border-color:var(--green)}.button:not(:disabled):hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}.input{max-width:100%;color:var(--muted);padding:.3rem 0}.input::file-selector-button{border:1px solid #a8bbaf;padding:.5rem .8rem;border-radius:7px;background:var(--light);font:inherit;color:var(--ink);cursor:pointer}.file-label{display:block;font-weight:730;margin:.85rem 0 .1rem}.file-note{margin:.65rem 0 0;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}.metric{background:var(--pale);padding:clamp(8px,2vw,16px);border-radius:7px;border:1px solid #c5d8c9}.metric:last-child{background:#f8ead9;border-color:#dec5a5}.metric b{font:750 clamp(1.6rem,5vw,2.8rem)/1 var(--display);display:block}.metric span{font-size:.83rem}.pill{display:inline-block;background:var(--pale);color:var(--green);padding:.32rem .6rem;border-radius:100px;font:700 .81rem ui-monospace,monospace;margin-bottom:.5rem}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;margin-top:1.55rem}.tools h3{margin:0}.filterLabel{font-weight:700;font-size:.89rem}.filterLabel select{max-width:100%;border:1px solid var(--line);background:var(--light);border-radius:7px;padding:5px}
+.table-wrap{border:1px solid var(--line);border-radius:8px;overflow:auto;margin-top:.75rem}.table-wrap:focus-visible{outline:3px solid #176b86}table{border-collapse:collapse;width:100%;text-align:left;font-size:.91rem}th,td{padding:.55rem .7rem;border-bottom:1px solid #e2e8de;vertical-align:top;overflow-wrap:anywhere}th{background:#e8eee4;font-weight:750}tbody tr:last-child td{border-bottom:0}.tags{font-weight:680;color:var(--amber)}details.rules summary,details.preview summary{cursor:pointer;font-weight:780}details.preview{margin-top:1.35rem}.error{background:#f9e7e3;border:1px solid #d9897f;color:#74291c;padding:.7rem;border-radius:7px;margin-top:1rem}.footer{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero p{max-width:47ch}.top{margin-bottom:24px}.tools{align-items:flex-start;flex-direction:column}}@media(max-width:390px){.grid{gap:.35rem}.metric{padding:7px}.metric span{font-size:.75rem}.button{font-size:.89rem}.filterLabel select{display:block}.table-wrap td,.table-wrap th{padding:.38rem .35rem}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><span class="brand">Batch Desk</span><span class="stamp">Catherine Muigai · Data operations</span></header>
+<section class="hero" aria-label="About Batch Desk"><div><span class="stamp">01 / Import review</span><h1>Check the batch<br>before it goes in.</h1></div><p>Split an outlet-onboarding CSV into an import file and a review queue. Keep the original unchanged and account for every data record.</p></section>
+<section class="intake" aria-labelledby="load-title">
+<h2 id="load-title">Load a practice batch</h2><p class="plain">Start with 12 fictional records, or use an anonymised UTF-8 CSV based on the template.</p>
+<div class="actions"><button id="sample" class="button primary">Load sample (12 records)</button><button id="template" class="button">Download blank template</button><button id="clear" class="button" disabled>Clear batch</button></div>
+<label for="csv-file" class="file-label">Or choose a CSV</label><input type="file" id="csv-file" class="input" accept=".csv,text/csv">
+<p class="file-note">Browser only. Nothing is uploaded or stored by this page. Use dummy or anonymised data; the accepted download can contain input values.</p>
+<p id="file-error" class="error" role="alert" hidden></p>
+</section>
+<section class="result" id="result" aria-labelledby="result-title" hidden>
+<span id="source" class="stamp"></span><h2 id="result-title">Batch results</h2>
+<div class="grid">
+ <div class="metric"><b id="total"></b><span>Checked</span></div>
+ <div class="metric"><b id="accepted"></b><span>Ready to import</span></div>
+ <div class="metric"><b id="held"></b><span>Needs review</span></div>
+</div>
+<div id="balance" class="pill"></div><p id="detail" class="plain"></p>
+<div class="actions"><button id="accepted-download" class="button primary">Download clean CSV</button><button id="held-download" class="button">Download review CSV</button></div>
+<div class="tools"><h3>Review queue</h3><label class="filterLabel" for="reason">Filter by issue <select id="reason"></select></label></div>
+<p id="queue-note" class="plain"></p>
+<div id="queue-wrap" class="table-wrap" role="region" tabindex="0" aria-label="Held records table"><table><thead><tr><th scope="col">Record</th><th scope="col">Field</th><th scope="col">Next action</th></tr></thead><tbody id="queue"></tbody></table></div>
+<details class="preview"><summary>Preview accepted records</summary><p class="plain">First 10 accepted rows. The download includes all accepted records.</p><div class="table-wrap" role="region" tabindex="0" aria-label="Accepted records table"><table><thead><tr><th scope="col">ID</th><th scope="col">Business</th><th scope="col">Country</th></tr></thead><tbody id="ok-preview"></tbody></table></div></details>
+</section>
+<p id="status" aria-live="polite" role="status"></p>
+<details class="rules"><summary>What gets checked?</summary><p class="plain">Required columns: <span class="mono">record_id, business_name, country</span>. <span class="mono">email</span> is optional and checked for basic format only. Other columns are ignored and excluded from exports.</p><p class="plain">The demo accepts Kenya, Tanzania and Burundi. Record IDs are normalised to uppercase. A repeated ID within the same country holds every copy. A matching ID in another country can pass. Formula-like business names are held, and the review CSV shows only record number, field and action, not the cell contents.</p><p class="plain">Record numbers count CSV records including the header, not physical lines inside quoted fields. A wrong-width record is held. Unreadable quoting or missing headers stop the whole batch. Limit: 10,000 data records and 1 MB.</p></details>
+<footer class="footer">Portfolio prototype inspired by a business-records migration workflow. The example data is fictional. This is not connected to an employer or a production system.</footer>
+</main>
+<!--SCRIPT-->
+</body>
+</html>

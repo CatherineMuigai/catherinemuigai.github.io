@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Batch Desk | CSV import review</title>
+<style>
+:root{color-scheme:light;--ink:#1c2924;--muted:#465b52;--line:#cbd5ca;--green:#145a46;--paper:#faf8f0;--light:#fffdf7;--pale:#e3f0e8;--amber:#754319;--display:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#e8e4d8;color:var(--ink);font:16px/1.55 system-ui,sans-serif}button,select,input{font:inherit}button,select{min-height:40px}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--green)}:is(button,select,input,summary,a):focus-visible{outline:3px solid #176b86;outline-offset:3px}[hidden]{display:none!important}
+.shell{max-width:1160px;margin:0 auto;background:var(--paper);min-height:100vh;padding:clamp(16px,4.5vw,60px);box-shadow:0 0 50px #17252012}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:clamp(24px,5vw,55px);border-bottom:1px solid var(--line);padding-bottom:14px}.brand{font-weight:850;letter-spacing:-.04em}.stamp{font:700 .79rem ui-monospace,monospace;color:var(--green);letter-spacing:.05em;text-transform:uppercase}.hero{display:grid;grid-template-columns:1.4fr 1fr;align-items:end;gap:clamp(16px,5vw,64px);margin-bottom:28px}.hero h1{font:700 clamp(2.8rem,8.3vw,6.05rem)/.93 var(--display);letter-spacing:-.065em;margin:8px 0 0}.hero p{margin:0;color:var(--muted);max-width:38ch;font-size:1.06rem}
+.intake,.result,.rules{background:var(--light);border:1px solid var(--line);border-radius:14px;margin-bottom:22px;padding:clamp(14px,2.7vw,28px)}h2,h3{font-family:var(--display);line-height:1.13;margin:0 0 .8rem;letter-spacing:-.025em}h2{font-size:clamp(1.5rem,3vw,2.05rem)}h3{font-size:1.35rem}p{margin:.45rem 0 1rem}.plain{color:var(--muted);font-size:.94rem}.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin-top:1rem}.button{border:1px solid #a8bbaf;border-radius:8px;background:#fffdf7;color:var(--ink);padding:.58rem .9rem;font-weight:700}.primary{background:var(--green);color:#fff;border-color:var(--green)}.button:not(:disabled):hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}.input{max-width:100%;color:var(--muted);padding:.3rem 0}.input::file-selector-button{border:1px solid #a8bbaf;padding:.5rem .8rem;border-radius:7px;background:var(--light);font:inherit;color:var(--ink);cursor:pointer}.file-label{display:block;font-weight:730;margin:.85rem 0 .1rem}.file-note{margin:.65rem 0 0;color:var(--muted);font-size:.9rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}.metric{background:var(--pale);padding:clamp(8px,2vw,16px);border-radius:7px;border:1px solid #c5d8c9}.metric:last-child{background:#f8ead9;border-color:#dec5a5}.metric b{font:750 clamp(1.6rem,5vw,2.8rem)/1 var(--display);display:block}.metric span{font-size:.83rem}.pill{display:inline-block;background:var(--pale);color:var(--green);padding:.32rem .6rem;border-radius:100px;font:700 .81rem ui-monospace,monospace;margin-bottom:.5rem}.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem;margin-top:1.55rem}.tools h3{margin:0}.filterLabel{font-weight:700;font-size:.89rem}.filterLabel select{max-width:100%;border:1px solid var(--line);background:var(--light);border-radius:7px;padding:5px}
+.table-wrap{border:1px solid var(--line);border-radius:8px;overflow:auto;margin-top:.75rem}.table-wrap:focus-visible{outline:3px solid #176b86}table{border-collapse:collapse;width:100%;text-align:left;font-size:.91rem}th,td{padding:.55rem .7rem;border-bottom:1px solid #e2e8de;vertical-align:top;overflow-wrap:anywhere}th{background:#e8eee4;font-weight:750}tbody tr:last-child td{border-bottom:0}.tags{font-weight:680;color:var(--amber)}details.rules summary,details.preview summary{cursor:pointer;font-weight:780}details.preview{margin-top:1.35rem}.error{background:#f9e7e3;border:1px solid #d9897f;color:#74291c;padding:.7rem;border-radius:7px;margin-top:1rem}.footer{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero p{max-width:47ch}.top{margin-bottom:24px}.tools{align-items:flex-start;flex-direction:column}}@media(max-width:390px){.grid{gap:.35rem}.metric{padding:7px}.metric span{font-size:.75rem}.button{font-size:.89rem}.filterLabel select{display:block}.table-wrap td,.table-wrap th{padding:.38rem .35rem}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><span class="brand">Batch Desk</span><span class="stamp">Catherine Muigai · Data operations</span></header>
+<section class="hero" aria-label="About Batch Desk"><div><span class="stamp">01 / Import review</span><h1>Check the batch<br>before it goes in.</h1></div><p>Split an outlet-onboarding CSV into an import file and a review queue. Keep the original unchanged and account for every data record.</p></section>
+<section class="intake" aria-labelledby="load-title">
+<h2 id="load-title">Load a practice batch</h2><p class="plain">Start with 12 fictional records, or use an anonymised UTF-8 CSV based on the template.</p>
+<div class="actions"><button id="sample" class="button primary">Load sample (12 records)</button><button id="template" class="button">Download blank template</button><button id="clear" class="button" disabled>Clear batch</button></div>
+<label for="csv-file" class="file-label">Or choose a CSV</label><input type="file" id="csv-file" class="input" accept=".csv,text/csv">
+<p class="file-note">Browser only. Nothing is uploaded or stored by this page. Use dummy or anonymised data; the accepted download can contain input values.</p>
+<p id="file-error" class="error" role="alert" hidden></p>
+</section>
+<section class="result" id="result" aria-labelledby="result-title" hidden>
+<span id="source" class="stamp"></span><h2 id="result-title">Batch results</h2>
+<div class="grid">
+ <div class="metric"><b id="total"></b><span>Checked</span></div>
+ <div class="metric"><b id="accepted"></b><span>Ready to import</span></div>
+ <div class="metric"><b id="held"></b><span>Needs review</span></div>
+</div>
+<div id="balance" class="pill"></div><p id="detail" class="plain"></p>
+<div class="actions"><button id="accepted-download" class="button primary">Download clean CSV</button><button id="held-download" class="button">Download review CSV</button></div>
+<div class="tools"><h3>Review queue</h3><label class="filterLabel" for="reason">Filter by issue <select id="reason"></select></label></div>
+<p id="queue-note" class="plain"></p>
+<div id="queue-wrap" class="table-wrap" role="region" tabindex="0" aria-label="Held records table"><table><thead><tr><th scope="col">Record</th><th scope="col">Field</th><th scope="col">Next action</th></tr></thead><tbody id="queue"></tbody></table></div>
+<details class="preview"><summary>Preview accepted records</summary><p class="plain">First 10 accepted rows. The download includes all accepted records.</p><div class="table-wrap" role="region" tabindex="0" aria-label="Accepted records table"><table><thead><tr><th scope="col">ID</th><th scope="col">Business</th><th scope="col">Country</th></tr></thead><tbody id="ok-preview"></tbody></table></div></details>
+</section>
+<p id="status" aria-live="polite" role="status"></p>
+<details class="rules"><summary>What gets checked?</summary><p class="plain">Required columns: <span class="mono">record_id, business_name, country</span>. <span class="mono">email</span> is optional and checked for basic format only. Other columns are ignored and excluded from exports.</p><p class="plain">The demo accepts Kenya, Tanzania and Burundi. Record IDs are normalised to uppercase. A repeated ID within the same country holds every copy. A matching ID in another country can pass. Formula-like business names are held, and the review CSV shows only record number, field and action, not the cell contents.</p><p class="plain">Record numbers count CSV records including the header, not physical lines inside quoted fields. A wrong-width record is held. Unreadable quoting or missing headers stop the whole batch. Limit: 10,000 data records and 1 MB.</p></details>
+<footer class="footer">Portfolio prototype inspired by a business-records migration workflow. The example data is fictional. This is not connected to an employer or a production system.</footer>
+</main>
+<script>
+'use strict';
+const HEADERS=['record_id','business_name','country','email'];
+const REQUIRED=HEADERS.slice(0,3);
+const ISSUE={
+ width:['Record','Expected the same number of fields as the header.'],
+ empty_name:['Business name','Enter a business name.'],
+ long_name:['Business name','Use no more than 120 characters.'],
+ id:['Record ID','Use 4–24 letters, numbers, or hyphens; start with a letter or number.'],
+ country:['Country','Use Kenya (KE), Tanzania (TZ), or Burundi (BI).'],
+ duplicate:['Record ID + country','This key appears more than once. Verify the original records; no copy was selected.'],
+ email:['Email','Fix the address format or leave this optional field blank.'],
+ formula:['Business name','Starts with a spreadsheet formula character. Verify and correct before import.']
+};
+function parseCsv(input){
+ const s=input.replace(/^\uFEFF/,'');const rows=[];
+ let row=[], field='', mode='start', touched=false;
+ function fieldEnd(){row.push(field);field='';mode='start';}
+ function rowEnd(){fieldEnd();rows.push(row);row=[];touched=false;if(rows.length>10001) throw new Error('Use at most 10,000 data records.');}
+ for(let i=0;i<s.length;i++){
+  const c=s[i];touched=true;
+  if(mode==='quoted'){
+   if(c==='"'){if(s[i+1]==='"'){field+='"';i++;}else mode='closed';}
+   else field+=c;
+   continue;
+  }
+  if(c===','){fieldEnd();continue;}
+  if(c==='\r'||c==='\n'){if(c==='\r'&&s[i+1]==='\n')i++;rowEnd();continue;}
+  if(mode==='closed')throw new Error('Unexpected text after a closing quote in CSV record '+(rows.length+1)+'.');
+  if(c==='"'){if(mode!=='start')throw new Error('Unexpected quote in CSV record '+(rows.length+1)+'.');mode='quoted';continue;}
+  field+=c;mode='plain';
+ }
+ if(mode==='quoted')throw new Error('An opening quote has no closing quote in CSV record '+(rows.length+1)+'.');
+ if(touched||row.length)rowEnd();
+ return rows;
+}
+function checkCsv(text){
+ if(typeof text!=='string'||text.length>1_000_000)throw new Error('Use a UTF-8 CSV under 1 MB.');
+ const rows=parseCsv(text);
+ if(!rows.length)throw new Error('The file is empty. Start with the CSV template.');
+ const keys=rows[0].map(x=>x.trim().toLowerCase());
+ if(keys.some(x=>!x)||new Set(keys).size!==keys.length)throw new Error('Column names cannot be blank or repeated.');
+ const missing=REQUIRED.filter(x=>!keys.includes(x));
+ if(missing.length) throw new Error('Missing required columns: '+missing.join(', ')+'.');
+ const counts=new Map(), results=[];let ignored=0;
+ for(const [i,raw] of rows.slice(1).entries()){
+  if(raw.length===1&&!raw[0].trim()){ignored++;continue;}
+  const record=i+2, issues=[];
+  if(raw.length!==keys.length){results.push({record,issues:['width'],row:null,key:null});continue;}
+  const get=k=>keys.includes(k)?raw[keys.indexOf(k)].trim():'';
+  const id=get('record_id').toUpperCase(), name=get('business_name').replace(/\s+/g,' '), email=get('email');
+  const cc={
+    KE:'KE',KENYA:'KE',TZ:'TZ',TANZANIA:'TZ',BI:'BI',BURUNDI:'BI'
+  }[get('country').toUpperCase()];
+  const validCountry=['KE','TZ','BI'].includes(cc);
+  const validId=/^[A-Z0-9][A-Z0-9-]{3,23}$/.test(id);
+  if(!validId)issues.push('id');if(!validCountry)issues.push('country');
+  if(!name)issues.push('empty_name');else if(name.length>120)issues.push('long_name');
+  if(/^[=+\-@]/.test(name))issues.push('formula');
+  if(email&&(!/^[\p{L}\p{N}][^@\s,;"<>]*@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/u.test(email)||email.length>254))issues.push('email');
+  const key=validCountry&&validId?cc+'|'+id:null;
+  if(key)counts.set(key,(counts.get(key)||0)+1);
+  results.push({record,issues,row:[id,name,validCountry?cc:'',email],key});
+ }
+ for(const x of results)if(x.key&&counts.get(x.key)>1)x.issues.push('duplicate');
+ const accepted=results.filter(x=>!x.issues.length), held=results.filter(x=>x.issues.length);
+ return {total:results.length,accepted,held,ignored,
+  reasons:held.reduce((n,x)=>n+x.issues.length,0),
+  extraColumns:keys.filter(x=>!HEADERS.includes(x)).length};
+}
+function encodeCsv(rows){
+ return rows.map(row=>row.map(value=>{
+   const s=String(value);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+ }).join(',')).join('\r\n')+'\r\n';
+}
+const template=()=>encodeCsv([HEADERS]);
+const acceptedCsv=r=>encodeCsv([HEADERS,...r.accepted.map(x=>x.row)]);
+const heldCsv=r=>encodeCsv([['source_record','field','issue_code','next_action'],...r.held.flatMap(x=>x.issues.map(c=>[x.record,ISSUE[c][0],c,ISSUE[c][1]]))]);
+if(typeof module!=='undefined')module.exports={parseCsv,checkCsv,encodeCsv,template,acceptedCsv,heldCsv,ISSUE};
+
+const SAMPLE="record_id,business_name,country,email\nk001,\"Miti, Tools\",Kenya,shop@example.test\nt001,Kivu Paper,TZ,\nb001,Hill Books,Burundi,orders@example.test\nout-42,Nyota Materials,KE,\nout-42,Tuli Market,Tanzania,\nk009,River Grocer,KE,\nK009,River Grocery,Kenya,\nk007,,KE,\na008,Pillar Farm,XX,\nx!,Little Table,BI,\nt009,=Not an outlet,TZ,\nb011,Canopy Goods,BI,missing-at-symbol\n";
+const $=id=>document.getElementById(id);
+let batch=null, epoch=0;
+function text(id,value){$(id).textContent=String(value);}
+function addRows(id,rows){
+ const target=$(id);target.replaceChildren();
+ for(const row of rows){
+  const tr=document.createElement('tr');
+  for(const [i,val] of row.entries()){
+   const td=document.createElement('td');td.textContent=val;
+   if(id==='queue'&&i===1)td.className='tags';
+   tr.append(td);
+  }
+  target.append(tr);
+ }
+}
+function updateQueue(){
+ if(!batch)return;
+ const selected=$('reason').value;
+ const rows=batch.held.flatMap(r=>r.issues.filter(c=>!selected||c===selected).map(c=>[r.record,...ISSUE[c]]));
+ $('queue-wrap').hidden=!rows.length;
+ text('queue-note',rows.length?'Showing '+Math.min(80,rows.length)+' of '+rows.length+' issue entries. The review download includes all issues.':'No issues match this view.');
+ addRows('queue',rows.slice(0,80));
+}
+function show(data,label){
+ batch=checkCsv(data);
+ $('file-error').hidden=true;$('result').hidden=false;$('clear').disabled=false;
+ text('source',label);
+ text('total',batch.total);text('accepted',batch.accepted.length);text('held',batch.held.length);
+ text('balance',batch.total+' checked = '+batch.accepted.length+' ready + '+batch.held.length+' held');
+ text('detail',batch.reasons+' issue '+(batch.reasons===1?'entry.':'entries.')+(batch.ignored?' '+batch.ignored+' blank records skipped.':'')+(batch.extraColumns?' '+batch.extraColumns+' extra columns excluded from exports.':''));
+ text('status',batch.total+' records checked: '+batch.accepted.length+' ready, '+batch.held.length+' held.');
+ const opts=[['','All issues'],...Object.keys(ISSUE).filter(c=>batch.held.some(r=>r.issues.includes(c))).map(c=>[c,({width:'Wrong number of fields',empty_name:'Missing business name',long_name:'Business name too long',id:'Invalid record ID',country:'Invalid country',duplicate:'Duplicate key',email:'Email format',formula:'Formula-like value'})[c]])];
+ $('reason').replaceChildren(...opts.map(([value,label])=>{const o=document.createElement('option');o.value=value;o.textContent=label;return o;}));
+ updateQueue();
+ addRows('ok-preview',batch.accepted.slice(0,10).map(x=>x.row.slice(0,3)));
+ $('accepted-download').disabled=!batch.accepted.length;
+ $('held-download').disabled=!batch.held.length;
+}
+function error(message){batch=null;$('result').hidden=true;$('file-error').hidden=false;text('file-error',message);text('status','');$('clear').disabled=false;}
+function download(name,value){
+ const url=URL.createObjectURL(new Blob([value],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+}
+$('sample').addEventListener('click',()=>{epoch++;$('csv-file').value='';show(SAMPLE,'Fictional training sample');});
+$('clear').addEventListener('click',()=>{epoch++;batch=null;$('csv-file').value='';$('result').hidden=true;$('file-error').hidden=true;$('clear').disabled=true;text('status','Batch cleared.');$('sample').focus();});
+$('csv-file').addEventListener('change',async e=>{
+ const file=e.currentTarget.files[0];if(!file)return;const call=++epoch;
+ try{
+  if(file.size>1_000_000)throw new Error('Use a UTF-8 CSV under 1 MB.');
+  const value=await file.text();if(call!==epoch)return;
+  if(value.includes('\uFFFD'))throw new Error('The file may not be valid UTF-8. Save it as CSV UTF-8 and try again.');
+  show(value,file.name);
+ }catch(err){if(call===epoch)error(err.message);}
+});
+$('reason').addEventListener('change',updateQueue);
+$('template').addEventListener('click',()=>download('batch-desk-template.csv',template()));
+$('accepted-download').addEventListener('click',()=>{if(batch)download('batch-desk-accepted.csv',acceptedCsv(batch));});
+$('held-download').addEventListener('click',()=>{if(batch)download('batch-desk-review.csv',heldCsv(batch));});
+
+</script>
+</body>
+</html>
