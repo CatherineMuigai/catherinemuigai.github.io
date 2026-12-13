@@ -1,0 +1,280 @@
+{
+  "blocks": 10000,
+  "currency": "KES",
+  "deterministic": true,
+  "negative_control": {
+    "added_false_links": 1,
+    "added_missing_links": 1
+  },
+  "run_seconds": [
+    0.6002,
+    0.5865
+  ],
+  "sales": 11135,
+  "score": {
+    "clean_rows_wrongly_flagged": {
+      "clean_rows": 16551,
+      "count": 0
+    },
+    "decisions": {
+      "actual": 22896,
+      "by_case": {
+        "ambiguous": {
+          "actual": 1116,
+          "expected": 1116,
+          "matched": 1116,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "bad-math": {
+          "actual": 766,
+          "expected": 766,
+          "matched": 766,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "cutoff": {
+          "actual": 734,
+          "expected": 734,
+          "matched": 734,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "duplicate-event": {
+          "actual": 996,
+          "expected": 996,
+          "matched": 996,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "duplicate-sale": {
+          "actual": 1101,
+          "expected": 1101,
+          "matched": 1101,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "exact": {
+          "actual": 7272,
+          "expected": 7272,
+          "matched": 7272,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "orphan": {
+          "actual": 368,
+          "expected": 368,
+          "matched": 368,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "overdue": {
+          "actual": 396,
+          "expected": 396,
+          "matched": 396,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "overpaid": {
+          "actual": 820,
+          "expected": 820,
+          "matched": 820,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "partial": {
+          "actual": 848,
+          "expected": 848,
+          "matched": 848,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "pending": {
+          "actual": 366,
+          "expected": 366,
+          "matched": 366,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "reversal": {
+          "actual": 1140,
+          "expected": 1140,
+          "matched": 1140,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "split": {
+          "actual": 3141,
+          "expected": 3141,
+          "matched": 3141,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "store": {
+          "actual": 1440,
+          "expected": 1440,
+          "matched": 1440,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "timing": {
+          "actual": 776,
+          "expected": 776,
+          "matched": 776,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "zeros": {
+          "actual": 1616,
+          "expected": 1616,
+          "matched": 1616,
+          "missed": 0,
+          "unexpected": 0
+        }
+      },
+      "expected": 22896,
+      "matched": 22896,
+      "missed": 0,
+      "unexpected": 0
+    },
+    "exceptions": {
+      "actual": 6345,
+      "by_case": {
+        "ambiguous": {
+          "actual": 1116,
+          "expected": 1116,
+          "matched": 1116,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "bad-math": {
+          "actual": 766,
+          "expected": 766,
+          "matched": 766,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "duplicate-event": {
+          "actual": 996,
+          "expected": 996,
+          "matched": 996,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "duplicate-sale": {
+          "actual": 1101,
+          "expected": 1101,
+          "matched": 1101,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "orphan": {
+          "actual": 368,
+          "expected": 368,
+          "matched": 368,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "overdue": {
+          "actual": 396,
+          "expected": 396,
+          "matched": 396,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "overpaid": {
+          "actual": 410,
+          "expected": 410,
+          "matched": 410,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "partial": {
+          "actual": 424,
+          "expected": 424,
+          "matched": 424,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "reversal": {
+          "actual": 380,
+          "expected": 380,
+          "matched": 380,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "timing": {
+          "actual": 388,
+          "expected": 388,
+          "matched": 388,
+          "missed": 0,
+          "unexpected": 0
+        }
+      },
+      "expected": 6345,
+      "matched": 6345,
+      "missed": 0,
+      "unexpected": 0
+    },
+    "links": {
+      "actual": 8472,
+      "by_case": {
+        "exact": {
+          "actual": 3636,
+          "expected": 3636,
+          "matched": 3636,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "overpaid": {
+          "actual": 410,
+          "expected": 410,
+          "matched": 410,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "partial": {
+          "actual": 424,
+          "expected": 424,
+          "matched": 424,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "reversal": {
+          "actual": 380,
+          "expected": 380,
+          "matched": 380,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "split": {
+          "actual": 2094,
+          "expected": 2094,
+          "matched": 2094,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "store": {
+          "actual": 720,
+          "expected": 720,
+          "matched": 720,
+          "missed": 0,
+          "unexpected": 0
+        },
+        "zeros": {
+          "actual": 808,
+          "expected": 808,
+          "matched": 808,
+          "missed": 0,
+          "unexpected": 0
+        }
+      },
+      "expected": 8472,
+      "matched": 8472,
+      "missed": 0,
+      "unexpected": 0
+    }
+  },
+  "seed": 17,
+  "settlements": 11761
+}

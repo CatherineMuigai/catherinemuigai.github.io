@@ -1,0 +1,29 @@
+[
+  {
+    "case": "ambiguous",
+    "id": "009272-B",
+    "key": [
+      "sale",
+      "816"
+    ],
+    "state": "needs_review"
+  },
+  {
+    "case": "ambiguous",
+    "id": "009272-A",
+    "key": [
+      "sale",
+      "1713"
+    ],
+    "state": "needs_review"
+  },
+  {
+    "case": "ambiguous",
+    "id": "009272-E",
+    "key": [
+      "event",
+      "30"
+    ],
+    "state": "held_ambiguous_key"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "links": [
+    [
+      "E1",
+      "S1"
+    ],
+    [
+      "E2",
+      "S2"
+    ]
+  ],
+  "raw_totals": {
+    "expected": 30000,
+    "posted_gross": 30000,
+    "posted_fees": 0,
+    "posted_net": 30000,
+    "matched_gross": 30000,
+    "orphan_gross": 0,
+    "held_unassigned_gross": 0,
+    "held_unassigned_breakdown": {
+      "held_ambiguous_key": 0,
+      "held_quarantined_sale": 0,
+      "held_timing_anomaly": 0
+    },
+    "actual_shortfall": 0,
+    "actual_shortfall_breakdown": {
+      "partial": 0,
+      "overdue_unmatched": 0
+    },
+    "pending": 0,
+    "shortfall_plus_pending": 0,
+    "overpaid": 0,
+    "needs_review_expected": 0
+  },
+  "limitation": "30,000 combines KES and USD minor units without conversion or currency grouping, so it is not a meaningful financial total."
+}

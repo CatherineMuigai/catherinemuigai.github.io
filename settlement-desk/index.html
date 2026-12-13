@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settlement Desk | Catherine Muigai</title>
+<meta name="description" content="A reproducible reconciliation case study: fees, split payouts, cutoffs and exceptions.">
+<style>
+:root{color-scheme:light;background:#f5f4ec;color:#182920;font:100%/1.6 system-ui,sans-serif}
+body{max-width:52rem;margin:0 auto;padding:2.25rem 1.1rem 4rem}a{color:#155439}a:focus-visible{outline:3px solid #a3450d;outline-offset:4px}
+h1{font:clamp(2.5rem,10vw,5rem)/1.03 Georgia,serif;margin:.4em 0 .2em}
+h2{font:1.7rem/1.15 Georgia,serif}header p{max-width:44ch}.label{font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.77rem;margin-top:2.25rem}
+section{margin:2rem 0}.balance{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem}
+.balance div{border:1px solid #a7b4a9;background:#fffefa;border-radius:.5rem;padding:.6rem .8rem}.balance b{display:block;font-size:1.3rem}.links a{display:inline-block;margin-right:1rem;margin-bottom:.5rem}
+code{overflow-wrap:anywhere}
+</style>
+<body>
+<nav aria-label="Portfolio"><a href="../">← Back to portfolio</a></nav>
+<main>
+<header><p class="label">Data operations case study · Python CLI</p><h1>Settlement Desk</h1><p>A shop’s till says one thing. The payout file says another. Which difference is a fee, which is timing, and which needs someone to look at it?</p></header>
+<section aria-labelledby="balance"><h2 id="balance">Follow one fictional batch</h2>
+<div class="balance"><div><b>KSh 2,170</b>Posted gross</div><div><b>KSh 43</b>Fees</div><div><b>KSh 2,127</b>Posted net</div></div>
+<p>Of the posted gross, KSh 2,120 links to known sales, while a KSh 50 payout has no matching sale. The missing KSh 200 on sale C stays visible even though sale F was overpaid by KSh 20. Sale D’s payout posted a day after the cutoff; move the cutoff to December 6 and D matches.</p></section>
+<section aria-labelledby="method"><h2 id="method">How it decides</h2><p>It matches on store, currency and reference, never on a similar amount. One sale can have multiple payout rows. Ambiguous references go to review, not to a guessed sale. Mixed-currency inputs are refused so the summary never adds shillings to dollars.</p></section>
+<section aria-labelledby="checks"><h2 id="checks">Test the evidence</h2><p>50 unit tests passed. Across two fixed-seed batches, 26,341 fictional input rows, 9,731 expected allocations and 7,287 expected exceptions agreed with the independently planted answers. Changing one link deliberately was detected. That tests these scenarios, not real-world accuracy.</p>
+<p class="links"><a href="https://github.com/CatherineMuigai/catherinemuigai.github.io/tree/main/settlement-desk">Browse the source and fixtures</a><a href="https://github.com/CatherineMuigai/catherinemuigai.github.io/blob/main/settlement-desk/RELEASE.md">Reproduce the tests</a></p><p>Runs locally as a command-line tool. No dashboard, uploads, real customer data or bank integration.</p></section>
+</main>
+</body>
+</html>
