@@ -1,0 +1,3 @@
+sale_id,sale_date,store_id,payment_ref,expected_minor,currency
+TILL-7,2026-12-01,S1,000009,45000,KES
+TILL-8,2026-12-02,S1,000009,55000,KES
