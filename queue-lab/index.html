@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132b33">
+<title>Queue Lab | Support staffing simulator</title>
+<meta name="description" content="Try three ways to schedule two extra staff-hours on a fictional support desk. Compare 300 matched shifts, peak queues and late finishes.">
+<style>
+:root{--paper:#f2f4ee;--ink:#132b33;--muted:#53666a;--line:#d9dfda;--teal:#006c62;--lime:#d8ff80;--sun:#e7b353;--mono:ui-monospace,"Cascadia Code",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+a{color:inherit;text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit;cursor:pointer}
+button{background:none;border:none;padding:0}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #347af6;outline-offset:3px}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,.row,.brand,.actions,.legend,label,.pill,.intro,.measures{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:18px 0;border-bottom:1px solid #cfd8cd;font-size:14px}
+.brand{font-weight:790;letter-spacing:-1px;font-size:22px;gap:9px}
+.pill,.label,th,footer{font:600 12px/1.3 var(--mono);letter-spacing:.055em;text-transform:uppercase}
+.actions{gap:24px}
+.pill{gap:7px;color:var(--muted);font-size:11px}
+.pill::before{content:"";display:inline-block;border:2px solid currentColor;border-radius:50%;width:6px;height:6px}
+h1,h2,p{margin:0}
+h1{font-weight:700;letter-spacing:-.055em;line-height:1.08;font-size:clamp(36px,4.3vw,60px)}
+h2{font-size:20px;letter-spacing:-.04em;line-height:1.25}
+.intro{padding:36px 0 28px;flex-wrap:wrap;align-items:flex-end}
+.intro p{color:var(--muted);margin-top:10px;max-width:73ch}
+#late,.export{font-size:14px;font-weight:650;background:white;border:1px solid #bdc9bf;border-radius:8px;padding:10px 14px}
+#late{background:var(--lime);border-color:#b6d76d}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px}
+#reset{color:var(--teal);font-weight:600;font-size:14px}
+.controls .row{margin-bottom:22px}
+label{font-size:14px;font-weight:550}
+output{font:600 15px var(--mono);color:var(--teal)}
+input[type=range]{accent-color:var(--teal);width:100%;height:22px;margin:7px 0 12px}
+input[type=range]:last-of-type{margin-bottom:0}
+fieldset{border:none;border-top:1px solid var(--line);padding:0;margin:21px 0 0;min-width:0}
+legend{float:left;margin:16px 0 10px;font-size:16px;font-weight:680;padding:0}
+.choice{clear:both;display:flex;gap:9px;justify-content:flex-start;border:1px solid var(--line);padding:9px 11px;border-radius:9px;margin-top:7px;cursor:pointer}
+.choice:has(:checked){background:#e0f6ef;border-color:var(--teal)}
+.choice:hover{border-color:var(--teal)}
+.choice input{margin:0;accent-color:var(--teal);width:16px;height:16px;flex-shrink:0}
+.choice small{display:block;color:var(--muted);font-size:12px;font-weight:470}
+.chart{background:var(--ink);color:#f7fdfd;border-color:var(--ink);padding:26px 30px;display:flex;flex-direction:column;justify-content:space-between}
+.measures{align-items:flex-start;display:grid;grid-template-columns:1.1fr 1fr .9fr;gap:16px}
+.measures>div+div{border-left:1px solid #385158;padding-left:22px}
+.measures span{font-size:14px;color:#deedeb}
+.measures small{display:block;color:#bacfcd;font-size:13px}
+.measures b{display:block;font-size:clamp(32px,3.4vw,46px);font-weight:620;letter-spacing:-.055em;line-height:1.3}
+#score{color:var(--lime)}
+.chart .row{flex-wrap:wrap;margin:28px 0 8px}
+.chart h2{font-size:17px}
+.legend{font-size:13px;gap:18px}
+.legend span:before{content:"";display:inline-block;width:20px;border-top:3px solid var(--lime);vertical-align:middle;margin-right:6px}
+.legend span:first-child:before{border-top:2px dashed var(--sun)}
+#plot{width:100%;display:block;touch-action:pan-y;cursor:crosshair}
+#readout{display:block;color:#c5d9d8;font:13px/1.5 var(--mono);text-align:center;min-height:22px;margin:6px 0 0}
+#finding{border-top:1px solid #3c555c;margin-top:15px;padding-top:15px;font-size:15px}
+#finding strong{color:var(--lime)}
+.comparison{margin:18px 0}
+.comparison p,details p{font-size:14px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:20px 0 12px}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th{text-transform:none;color:var(--muted);font-family:inherit;letter-spacing:0;font-size:13px}
+tbody th,thead th:first-child{text-align:left}
+tbody th{color:var(--ink);font-size:15px}
+tbody tr.active{background:#e0f6ef}
+tbody tr:last-child>*{border:none}
+#rows button{text-decoration:underline;text-decoration-color:#a9b7ba;text-underline-offset:4px}
+summary{cursor:pointer;font-weight:650}
+details p{max-width:87ch;margin-top:12px}
+footer{padding:26px 0 38px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+@media(max-width:1000px){
+ .grid{grid-template-columns:260px minmax(0,1fr);gap:12px}
+ .card{padding:18px}.measures>div+div{padding-left:12px}
+ .measures span,.measures small{font-size:12px}
+ .measures{gap:8px}.choice{padding:8px}.choice small{font-size:11px}
+}
+@media(max-width:780px){
+ .grid{grid-template-columns:1fr}.intro{padding:22px 0}
+ .controls .row{margin-bottom:14px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ fieldset{border:none;margin:0}legend{margin-top:0}
+ .chart .row{margin:20px 0 6px}.comparison{margin:12px 0}
+ .actions{gap:12px}.pill{font-size:10px}
+ .chart{padding:20px}
+}
+@media(max-width:600px){
+ header{padding:12px 0;font-size:13px}.brand{font-size:18px}
+ .pill{font-size:0;gap:0}.pill:before{display:none}
+ .controls{display:block}.controls .row{margin-bottom:10px}
+ .card{padding:15px;border-radius:13px}
+ .intro p{font-size:14px}.intro{padding:20px 0 15px}
+ .intro:before{content:"Simulated data  /  300 shifts";font:600 11px var(--mono);color:var(--teal);text-transform:uppercase;letter-spacing:.055em;width:100%}
+ #late,.export{font-size:13px;padding:8px 10px}
+ .sliders>div:not(.row){display:grid;grid-template-columns:1.3fr 1fr;gap:12px;align-items:center;margin-top:4px}
+ label{font-size:13px}output{font-size:13px}input[type=range]{margin:0;height:30px}
+ fieldset{margin-top:12px}.choices{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+ legend{font-size:14px;margin-bottom:7px}.choice{display:block;text-align:center;margin:0;padding:7px 2px;font-size:12px}
+ .choice input{width:12px;height:12px;display:block;margin:0 auto 4px}.choice small{font-size:10px}
+ .measures>div+div{padding-left:8px}.measures b{font-size:clamp(22px,6.5vw,32px)}
+ .measures small,.measures span{font-size:11px;line-height:1.3;display:block}
+ .measures span{min-height:2.7em}.measures{grid-template-columns:1fr 1.1fr 1fr}
+ .legend{font-size:12px}#readout{font-size:11px}#finding{font-size:14px}
+ .comparison .row{align-items:flex-start;flex-wrap:wrap}
+ table,tbody,tbody tr{display:block}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+ tbody tr{padding:10px;border-radius:8px}tbody tr+tr{margin-top:4px}
+ td,th{display:flex;justify-content:space-between;padding:3px 0;border:none;font-size:14px}
+ td:before{content:attr(data-title);color:var(--muted);font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" width="35" height="35" viewBox="0 0 36 36">
+    <rect width="36" height="36" rx="9" fill="#132b33"/><path stroke="#d8ff80" stroke-width="4" d="M9 26V16M17 26V9M25 26V13"/>
+  </svg>Queue Lab</div>
+  <div class="actions"><span class="pill">Simulated data</span><a href="https://catherinemuigai.github.io/">Portfolio ↗</a></div>
+</header>
+<main>
+  <section class="intro">
+    <div><h1>When should help arrive?</h1>
+    <p>Four agents run a support desk. You have two extra staff-hours and a one-hour rush. Try three schedules on the same 300 simulated shifts.</p></div>
+    <button id="late">Try a later rush ↗</button>
+  </section>
+  <div class="grid">
+    <section class="card controls" aria-label="Shift settings">
+      <div class="sliders">
+        <div class="row"><h2>Shift settings</h2><button id="reset">Reset</button></div>
+        <div><label for="delay">Rush starts <output id="delayVal" for="delay"></output></label>
+        <input id="delay" type="range" min="0" max="60" step="15" value="0"></div>
+        <div><label for="peak">Peak cases/h <output id="peakVal" for="peak"></output></label>
+        <input id="peak" type="range" min="32" max="80" step="2" value="54"></div>
+        <div><label for="minutes">Time per case <output id="minutesVal" for="minutes"></output></label>
+        <input id="minutes" type="range" min="4" max="9" step="0.5" value="6"></div>
+      </div>
+      <fieldset>
+        <legend>Extra coverage</legend>
+        <div class="choices">
+        <label class="choice"><input name="plan" type="radio" value="1" checked><span>Double up<small>Two agents<br>17:00 to 18:00</small></span></label>
+        <label class="choice"><input name="plan" type="radio" value="2"><span>Stagger<small>One hour each<br>17:00 &amp; 17:30 starts</small></span></label>
+        <label class="choice"><input name="plan" type="radio" value="3"><span>Stretch<small>One agent<br>17:00 to 19:00</small></span></label>
+        </div>
+      </fieldset>
+    </section>
+    <section class="card chart" aria-label="Results">
+      <div class="measures" aria-live="polite" aria-atomic="true">
+        <div><span>Served within 5 min</span><b id="score"></b><small id="diff"></small></div>
+        <div><span>Shifts hitting 80%</span><b id="hits"></b><small>out of 300 shifts</small></div>
+        <div><span>Mean wait</span><b id="wait"></b><small>minutes per case</small></div>
+      </div>
+      <div>
+        <div class="row"><h2>Average queue by time</h2><div class="legend"><span>Core team</span><span id="key"></span></div></div>
+        <svg id="plot" role="slider" tabindex="0" aria-label="People waiting by time. Use arrow keys to explore." aria-valuemin="0" aria-valuemax="48"></svg>
+        <p id="readout"></p>
+      </div>
+      <p id="finding"></p>
+    </section>
+  </div>
+  <section class="card comparison">
+    <div class="row"><div><h2>How the schedules compare</h2>
+      <p>A shift hits the target if at least 80% of cases start service within five minutes.</p></div>
+      <button class="export" id="csv">Download shift data ↓</button>
+    </div>
+    <table aria-label="Shift comparison">
+      <thead><tr><th>Schedule</th><th>Within 5 min</th><th>10th to 90th percentile</th><th>Target hits</th><th>Mean wait</th><th>Extra time worked</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p>The percentile range shows how much the on-time share varies across shifts. Extra time sums all minutes worked past scheduled finishes, averaged across shifts.</p>
+  </section>
+  <details class="card">
+    <summary>How the simulation works</summary>
+    <p>The desk opens empty at 16:00. The normal arrival rate is 26 cases an hour. During the rush it rises to your chosen rate. A rate of 54 means you expect 54 arrivals in an hour. Randomness makes some hours busier than others.</p>
+    <p>Each shift has random gaps between arrivals and random handling times. The model uses Poisson arrivals and lognormal handling times with a standard deviation equal to 60% of the mean. Every schedule gets the same 300 sets of cases. Changing the rush start moves the same cases to a different hour.</p>
+    <p>Each agent handles one case at a time in arrival order. Relief agents finish their current case before leaving. No new cases arrive after 20:00. The four core agents stay until everyone is served. Nobody leaves the queue, takes a break or transfers a case.</p>
+    <p>We average each shift’s on-time percentage and mean wait, giving every shift equal weight. The chart counts people waiting every five minutes. It excludes people already in service. Use the arrow keys on the chart or point to a time to inspect it.</p>
+    <p>These are fictional shifts. A staffing decision at a real desk would need measured arrivals, handling times, breaks, late finishes and costs. <a href="https://github.com/CatherineMuigai/queue-lab">Read the code and tests ↗</a></p>
+  </details>
+</main>
+<footer><span>Catherine Muigai · Queue Lab</span><span>East Africa Time · Seed 29307</span></footer>
+<script id="model">
+"use strict";
+// Times are minutes from 16:00. Relief workers cannot start a new case at
+// their end time. Four core workers keep taking cases until the queue clears.
+const N = 300, INITIAL_SEED = 29307, CLOSE = 240;
+const plans = [
+  { name: "Core team", windows: [] },
+  { name: "Double up", windows: [[60,120],[60,120]] },
+  { name: "Stagger", windows: [[60,120],[90,150]] },
+  { name: "Stretch", windows: [[60,180]] }
+];
+const defaults = { peak: 54, delay: 0, minutes: 6 };
+const times = Array.from({ length: 49 }, (_, i) => i * 5);
+function clock(t) {
+  return [16 + Math.floor(t / 60), t % 60].map(x => String(x).padStart(2, "0")).join(":");
+}
+
+// Mulberry32, with an open interval so log(u) always exists.
+function randomStream(seed) {
+  return () => {
+    let t = seed = (seed + 0x6D2B79F5) >>> 0;
+    t = Math.imul(t ^ t >>> 15, t | 1);
+    t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+    return ((t ^ t >>> 14) >>> 0) + 0.5;
+  };
+}
+function workload({peak, delay, minutes}, seed) {
+  const draw = randomStream(seed);
+  const uniform = () => draw() / 4294967296;
+  const cases = [];
+  const sigma = Math.sqrt(Math.log(1 + 0.6 ** 2));
+  for (let hour = 0; hour < 4; hour++) {
+    const rate = hour === 1 ? peak : 26;
+    let at = hour * 60;
+    // Restart at hourly boundaries to draw a fresh Poisson process.
+    while ((at -= 60 * Math.log(uniform()) / rate) < (hour + 1) * 60) {
+      const z = Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform());
+      const duration = minutes * Math.exp(sigma * z - sigma * sigma / 2);
+      // Move the peak block as a unit. The displaced quiet block fills
+      // its place. This keeps the same cases across the timing scenarios.
+      let shifted = at;
+      if (at >= 60 && at < 120) shifted += delay;
+      else if (at >= 120 && at < 120 + delay) shifted -= 60;
+      cases.push({at: shifted, duration});
+    }
+  }
+  return delay ? cases.sort((a,b) => a.at - b.at) : cases;
+}
+
+// A worker's next available time drives the simulation. Assign each case in
+// arrival order to the earliest feasible start. Break ties by earliest end.
+function run(cases, windows) {
+  const free = [0, 0, 0, 0, ...windows.map(w => w[0])];
+  const cutoff = [Infinity, Infinity, Infinity, Infinity, ...windows.map(w => w[1])];
+  const delta = new Int32Array(times.length + 1);
+  let onTime = 0, totalWait = 0;
+  for (const {at, duration} of cases) {
+    let start = Infinity, chosen = -1;
+    for (let i = 0; i < free.length; i++) {
+      const next = Math.max(free[i], at);
+      if (next >= cutoff[i]) continue;
+      if (next < start || (next === start && cutoff[i] < cutoff[chosen])) {
+        start = next;
+        chosen = i;
+      }
+    }
+    free[chosen] = start + duration;
+    totalWait += start - at;
+    if (start - at <= 5) onTime++;
+    // Count a case as waiting at tick t exactly when at <= t < start.
+    delta[Math.ceil(at / 5)]++;
+    delta[Math.min(times.length, Math.ceil(start / 5))]--;
+  }
+  let waiting = 0;
+  const queue = times.map((_, i) => waiting += delta[i]);
+  const overtime = free.reduce((sum, end, i) =>
+    sum + Math.max(0, end - Math.min(cutoff[i], CLOSE)), 0);
+  return { score: cases.length ? 100 * onTime / cases.length : 100,
+           onTime, totalWait, queue, overtime, count: cases.length };
+}
+function mean(a) { return a.reduce((sum,x) => sum + x, 0) / a.length; }
+function band(a) {
+  const sorted = [...a].sort((x,y) => x-y);
+  return [0.1, 0.9].map(p => sorted[Math.ceil(p * sorted.length) - 1]);
+}
+function experiment(params, seed = INITIAL_SEED, n = N) {
+  const rows = plans.map(() => []);
+  for (let i = 0; i < n; i++) {
+    const sample = workload(params, (seed + Math.imul(i, 0x9e3779b9)) >>> 0);
+    plans.forEach((p, k) => rows[k].push(run(sample, p.windows)));
+  }
+  return rows.map(group => {
+    const scores = group.map(r => r.score);
+    const differences = scores.map((s,i) => s - rows[0][i].score);
+    return {
+      rows: group, score: mean(scores), spread: band(scores),
+      hits: scores.filter(s => s >= 80).length,
+      wait: mean(group.map(r => r.count ? r.totalWait/r.count : 0)),
+      overtime: mean(group.map(r => r.overtime)),
+      queue: times.map((_, i) => mean(group.map(r => r.queue[i]))),
+      gain: mean(differences), gainBand: band(differences)
+    };
+  });
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const one = x => x.toFixed(1);
+const pct = x => one(x) + "%";
+const signed = x => (x > 0 ? "+" : "") + one(x);
+let selection = 1, results, params, tick = 24;
+let origin, width;
+function select(i) {
+  selection = i;
+  document.querySelector('input[name="plan"][value="' + i + '"]').checked = true;
+  render();
+}
+function recalc() {
+  params = {};
+  for (const key of Object.keys(defaults)) {
+    const v = params[key] = Number($(key).value);
+    const label = key === "delay" ? clock(60 + v) : key === "minutes" ? v + " min" : v;
+    $(key+"Val").value = label;
+    $(key).setAttribute("aria-valuetext", label);
+  }
+  $("late").textContent = params.delay === 30 ? "Return to 17:00 ↖" : "Try a 17:30 rush ↗";
+  tick = (120 + params.delay) / 5;
+  results = experiment(params);
+  render();
+}
+function render() {
+  const r = results[selection];
+  $("score").textContent = pct(r.score);
+  $("diff").textContent = signed(r.gain) + " pts vs core team";
+  $("hits").textContent = r.hits;
+  $("wait").textContent = r.wait.toFixed(2);
+  $("key").textContent = plans[selection].name;
+  const best = Math.max(...results.slice(1).map(p => p.score));
+  const near = plans.filter((p,i) => i > 0 && best - results[i].score < 0.1);
+  const explain = near.length > 1 ? "Several plans finish within 0.1 points of the top score."
+    : "<strong>" + near[0].name + "</strong> has the highest mean on-time share at " + pct(best) + ".";
+  $("finding").innerHTML = explain + " " + (best < 80
+    ? "All three schedules average below target. Revisit the two-hour staffing budget."
+    : "With " + plans[selection].name + ", " + r.hits + " of " + N + " shifts meet the target.");
+  const headers = [...document.querySelectorAll("thead th")];
+  $("rows").replaceChildren(...results.map((r,i) => {
+    const tr = document.createElement("tr");
+    if (i === selection) tr.className = "active";
+    const th = document.createElement("th");
+    th.scope = "row";
+    if (i) {
+      const b = document.createElement("button");
+      b.textContent = plans[i].name;
+      b.setAttribute("aria-pressed", String(i === selection));
+      b.onclick = () => {
+        select(i);
+        $("rows").querySelector("tr.active button").focus({preventScroll:true});
+      };
+      th.append(b);
+    } else th.textContent = plans[i].name;
+    tr.append(th);
+    [pct(r.score),r.spread.map(pct).join(" to "),r.hits+" / "+N, r.wait.toFixed(2)+" min",one(r.overtime)+" min"].forEach((v,j) => {
+      const td = tr.insertCell();
+      td.dataset.title = headers[j+1].textContent;
+      td.textContent = v;
+    });
+    return tr;
+  }));
+  draw();
+}
+const plot = $("plot");
+function draw() {
+  const w = Math.round(plot.getBoundingClientRect().width);
+  if (!w) return;
+  const h = w > 550 ? 268 : 219;
+  const m = 23, top = 32, bottom = h - 26;
+  origin = m;
+  width = w - 2 * m;
+  const core = results[0].queue, plan = results[selection].queue;
+  const max = Math.max(4, Math.ceil(Math.max(...core, ...plan)/4) * 4);
+  const x = i => m + width * i / 48;
+  const y = val => bottom - val / max * (bottom - top);
+  const xy = (arr,i) => x(i)+","+y(arr[i]);
+  const path = arr => "M" + arr.map((_,i)=>xy(arr,i)).join(" L");
+  const start = (60 + params.delay) / 5;
+  plot.setAttribute("viewBox","0 0 "+w+" "+h);
+  plot.style.height = h + "px";
+  plot.innerHTML = `
+    <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8ff80" stop-opacity=".24"/>
+      <stop offset="100%" stop-color="#d8ff80" stop-opacity=".01"/>
+    </linearGradient></defs>
+    <g fill="#bed2d1" font-size="11" font-family="monospace">
+    <rect x="${x(start)}" y="${top-8}" width="${width/4}" height="${bottom-top+8}" fill="#28464c"/>
+    <text x="${x(start+6)}" y="15" text-anchor="middle" fill="#ddeded">RUSH</text>
+    ${[0,1,2,3,4].map(i=>`
+      <path d="M${m} ${y(max*i/4)}H${w-m}" stroke="#40585e" stroke-dasharray="2 3"/>
+      <text x="${m-6}" y="${y(max*i/4)+4}" text-anchor="end">${max*i/4}</text>
+      <text x="${x(i*12)}" y="${h-6}" text-anchor="middle">${clock(i*60)}</text>`).join("")}
+    </g>
+    <path d="${path(plan)} L${x(48)},${bottom} L${x(0)},${bottom}Z" fill="url(#fill)"/>
+    <path d="${path(core)}" stroke="#e7b353" stroke-dasharray="6 5" stroke-width="2.5" fill="none"/>
+    <path d="${path(plan)}" stroke="#d8ff80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <g id="cursor"></g>`;
+  function inspect(i) {
+    tick = Math.min(48,Math.max(0,i));
+    $("cursor").innerHTML = `
+      <path d="M${x(tick)} ${top-6} V${bottom}" stroke="#c5dbdb" opacity=".6"/>
+      <circle cx="${x(tick)}" cy="${y(core[tick])}" r="4" stroke="#132b33" fill="#e7b353"/>
+      <circle cx="${x(tick)}" cy="${y(plan[tick])}" r="5" stroke="#132b33" fill="#d8ff80"/>`;
+    const value = clock(times[tick]) + " · Core " + one(core[tick]) + " · " + plans[selection].name + " " + one(plan[tick]) + " waiting";
+    $("readout").textContent = value;
+    plot.setAttribute("aria-valuenow",tick);
+    plot.setAttribute("aria-valuetext",value);
+  }
+  inspect(tick);
+  plot.onpointermove = plot.onpointerdown = e => inspect(Math.round((e.clientX - plot.getBoundingClientRect().left - origin) / width * 48));
+  plot.onkeydown = e => {
+    const moves = {ArrowLeft:tick-1, ArrowDown:tick-1, ArrowRight:tick+1, ArrowUp:tick+1, Home:0, End:48};
+    if (Object.hasOwn(moves,e.key)) { e.preventDefault(); inspect(moves[e.key]); }
+  };
+}
+function download() {
+  const lines = ["seed,shift,peak_start_eat,expected_peak_cases,mean_service_min,schedule,cases,within_5min,share_pct,mean_wait_min,extra_staff_minutes," + times.map(t=>"waiting_"+clock(t)).join(",")];
+  for (let i=0; i<N; i++) results.forEach((res,k) => {
+    const r = res.rows[i];
+    lines.push([INITIAL_SEED, i+1, clock(60+params.delay), params.peak, params.minutes, plans[k].name, r.count, r.onTime, r.score, r.count ? r.totalWait/r.count : 0, r.overtime, ...r.queue].join(","));
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\r\n")],{type:"text/csv"}));
+  a.download = "queue-lab.csv";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+for (const key of Object.keys(defaults)) $(key).oninput = recalc;
+document.querySelectorAll('input[name=plan]').forEach(radio => radio.onchange = () => select(Number(radio.value)));
+$("late").onclick = () => { $("delay").value = params.delay === 30 ? 0 : 30; recalc(); };
+$("reset").onclick = () => {
+  for (const [key,v] of Object.entries(defaults)) $(key).value = v;
+  selection = 1;
+  document.querySelector('input[name=plan][value="1"]').checked = true;
+  recalc();
+};
+$("csv").onclick = download;
+recalc();
+window.addEventListener("resize", draw);
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103e3c">
+<title>Grid Balance | Kenya’s electricity under stress</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122f30;--muted:#526966;--paper:#f4f5ee;--line:#d8e0d9;--green:#147a71;--rust:#b34322}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1140px,93%);margin:auto}
+nav,nav a:first-child,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{height:66px;border-bottom:1px solid #c9d6cc}
+nav a:first-child{font-size:20px;letter-spacing:-.7px;font-weight:750;text-decoration:none}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+nav a:last-child,footer{font-size:14px}
+header{padding:30px 0 25px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(32px,4.1vw,54px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:9px 0 10px}
+header p,details p,footer,.note{color:var(--muted)}
+.kicker{font:bold 12px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase}
+.layout{display:grid;grid-template-columns:minmax(340px, .85fr) minmax(425px, 1.4fr);gap:20px;align-items:stretch}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;min-width:0;padding:23px 25px}
+.outcome{background:#103e3c;color:#fff;padding:23px 25px 20px;position:relative;overflow:hidden;border-radius:18px}
+.outcome svg{position:absolute;right:0;top:0;pointer-events:none;width:42%;height:auto;opacity:.55}
+.outcome .kicker{color:#b4e1d6}
+.big{position:relative;font-size:clamp(34px,4vw,52px);font-weight:600;letter-spacing:-2px;line-height:1.15;margin:10px 0}
+.big span{font-size:.48em;letter-spacing:-.025em}
+#cause{font-size:15px;min-height:44px;color:#e4f3ed}
+.left{display:grid;grid-template-rows:auto 1fr;gap:16px}
+h2{font-size:20px;letter-spacing:-.6px;line-height:1.25;font-weight:700}
+button,input{font:inherit;color:inherit;cursor:pointer}
+button{border:0;padding:0;background:none}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #0864c1;outline-offset:2px}
+#reset,#download{font-weight:650;font-size:14px;color:#0d6962;padding:4px}
+.controls{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+label{display:block;font-size:15px;font-weight:600}
+output{font-weight:700;white-space:nowrap;color:#12685f}
+input{width:100%;margin:5px 0 0;height:22px;accent-color:var(--green);display:block}
+.note{font-size:13px}
+.chart .note{margin-top:8px}
+.axes,.scenario{display:grid;grid-template-columns:54px 1fr 1fr 84px;align-items:center}
+.axes{color:var(--muted);font:12px/1.3 Consolas,monospace;margin:22px 0 7px;padding:0 10px}
+.axes span:last-child{text-align:right}
+.axes span:nth-child(3){text-align:right}
+.scenario{font-size:14px;font-weight:600;width:100%;padding:0 10px;min-height:35px;border-radius:6px;position:relative}
+.scenario:hover{background:#f1f4ef}
+.scenario[aria-pressed=true]{background:#e4ede9;box-shadow:inset 0 0 0 1px #79a9a1}
+.scenario span:first-child{text-align:left}
+.track{display:flex;align-items:center;height:100%;background:linear-gradient(transparent calc(50% - .5px),#e4e9e2 0 calc(50% + .5px),transparent 0)}
+.track:nth-child(2){justify-content:flex-end;border-right:1px solid #829e94}
+.track i{display:block;background:#d5663e;height:13px;border-radius:3px 0 0 3px}
+.track:nth-child(3) i{background:var(--green);border-radius:0 3px 3px 0}
+.scenario span:last-child{text-align:right;color:var(--green)}
+.scenario.short span:last-child{color:var(--rust)}
+.floor{border-top:1px solid var(--line);margin-top:15px;padding-top:18px}
+#replay{display:none}
+#cover{font-weight:650;font-size:16px}
+#solve{background:var(--ink);color:white;font-size:14px;font-weight:600;border-radius:9px;padding:11px 15px;white-space:nowrap}
+#solve:disabled{background:#e6eeea;color:#30594e;text-decoration:none;cursor:default}
+.lower{margin:22px auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+details{padding:16px 0;border-top:1px solid #c9d6cc}
+summary{font-weight:650;cursor:pointer}
+details p,details dl{font-size:15px;margin:14px 0 0}
+dt,dd{margin:0}
+dl>div{display:flex;justify-content:space-between;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+dl>div:last-child{font-weight:700}
+footer{flex-wrap:wrap;padding:0 0 30px}
+@media(max-width:870px){
+.layout,.lower{grid-template-columns:1fr;gap:16px}main,nav,footer{max-width:660px}
+#replay{display:block;margin:12px 0;font-size:14px;color:#0d6962;font-weight:600}
+#cause{min-height:0}.controls{gap:16px}.lower{gap:0}
+}
+@media(max-width:520px){
+nav{height:60px}header{padding:20px 0}.row.floor{align-items:start;flex-direction:column}
+.card,.outcome{padding:18px 15px}.axes,.scenario{grid-template-columns:40px 1fr 1fr 67px;padding:0 5px}
+.axes{font-size:11px}.scenario{font-size:13px;min-height:38px}
+.outcome svg{width:34%}.chart>.row{align-items:start;flex-wrap:wrap;gap:4px}
+#download{padding-left:0}h2{font-size:18px}label{font-size:14px}#solve{width:100%}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Project links">
+<a href="https://catherinemuigai.github.io/"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#103e3c"/><path d="M6 13Q12 8 18 13T30 13M6 19Q12 14 18 19T30 19M6 25Q12 20 18 25T30 25" fill="none" stroke="#abf0ce" stroke-width="2.6"/></svg>Grid Balance</a>
+<a href="https://github.com/CatherineMuigai/grid-balance">View source ↗</a>
+</nav>
+<main>
+<header>
+<div class="kicker">Kenya &nbsp; / &nbsp; 2025 electricity balance</div>
+<h1>Could Kenya cover a drop in net imports?</h1>
+<p>Start with half of 2025’s net imports. Replay ten years of hydropower output against 2025 demand.</p>
+</header>
+<noscript>Enable JavaScript to run the model.</noscript>
+<div class="layout">
+<section class="left" aria-label="Scenario inputs">
+<div class="outcome" role="status" aria-live="polite">
+<svg viewBox="0 0 160 110" aria-hidden="true"><defs><path id="wave" d="M0 -2 Q35 -5 53 22 T106 44 T164 72" fill="none" stroke="#5fc3a8"/></defs>
+<use href="#wave"/><use href="#wave" y="-6"/><use href="#wave" y="-12"/><use href="#wave" y="-18"/><use href="#wave" y="-24"/><use href="#wave" y="-30"/><use href="#wave" y="-36"/><use href="#wave" y="-42"/><use href="#wave" y="-48"/></svg>
+<div class="kicker" id="selected"></div>
+<div class="big" id="result"></div>
+<p id="cause"></p>
+</div>
+<div class="card controls">
+<div class="row"><h2>Change the assumptions</h2><button id="reset">Reset</button></div>
+<label><span class="row">Net imports retained <output id="importValue" for="imports"></output></span>
+<input type="range" id="imports" min="0" max="100" value="50"><span class="note" id="importHint"></span></label>
+<label><span class="row">Change in demand <output id="changeValue" for="change"></output></span>
+<input type="range" id="change" min="-5" max="10" value="0"><span class="note" id="demandHint"></span></label>
+<label><span class="row">Extra average output <output id="mwValue" for="mw"></output></span>
+<input type="range" id="mw" min="0" max="500" value="0"><span class="note" id="extraHint"></span></label>
+</div>
+</section>
+<section class="card chart" aria-labelledby="heading">
+<div class="row"><h2 id="heading">Annual balance by hydro year</h2><button id="download">Download CSV ↓</button></div>
+<p class="note">Pick a row to see its result. Only the hydro output changes across rows.</p>
+<div class="axes" aria-hidden="true"><span>Year</span><span>Gap</span><span>Surplus</span><span>GWh</span></div>
+<div id="chart"></div>
+<p id="replay"></p>
+<div class="row floor"><div><p id="cover"></p><p class="note" id="limit"></p></div><button id="solve"></button></div>
+</section>
+</div>
+<div class="lower">
+<details><summary>Check the arithmetic for this replay</summary>
+<dl id="math"></dl>
+<p>Each row uses the same 2025 domestic generation excluding hydro. A fixed 1 GWh adjustment accounts for rounding in the published data and keeps the unchanged 2025 balance at zero.</p>
+</details>
+<details><summary>How to read this model</summary>
+<p>Net imports equal imports minus exports. An annual gap means we would need more energy or lower demand to balance the year. Surplus energy at one time may be unavailable at another.</p>
+<p>One megawatt (MW) of average output over 8,760 hours produces 8.76 gigawatt-hours (GWh). We round the required average MW upward. Installed capacity depends on how often a plant can run.</p>
+<p>These ten historical totals include changes to equipment and operating conditions. The number of balanced replays says nothing about the probability of a future shortage. Outage analysis would require hourly demand, generation and network data.</p>
+</details>
+</div>
+</main>
+<footer>
+<span>Derived from <a href="https://ember-energy.org/data/yearly-electricity-data/">Ember’s Yearly Electricity Data</a> · Kenya, 2016 to 2025 · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+<a href="https://catherinemuigai.github.io/">Catherine Muigai ↗</a>
+</footer>
+<script>
+'use strict';
+// BEGIN MODEL
+// Source columns are integer GWh. All scenario arithmetic uses integer MWh.
+// Demand changes by whole percentage points, so a one GWh input step
+// always maps to an integer number of MWh at a given percentage.
+function ledger(csv) {
+  const [header, ...lines] = csv.trim().split(/\r?\n/);
+  if (header !== 'year,hydro_gwh,domestic_gwh,net_import_gwh,demand_gwh' || lines.length !== 10)
+    throw Error('Expected ten annual Kenya balances.');
+  return lines.map((line, i) => {
+    const parts = line.split(',');
+    if (parts.length !== 5 || parts.some(x => !/^\d+$/.test(x)))
+      throw Error('Missing or invalid source value.');
+    const [year, hydro, domestic, imports, demand] = parts.map(Number);
+    if (year !== 2016 + i || hydro > domestic || !demand ||
+        Math.abs(demand - domestic - imports) > 1)
+      throw Error('Year order, units or balance failed.');
+    return {year, hydro, domestic, imports, demand};
+  });
+}
+
+function solve(rows, importPct, growthPct, extraMW) {
+  for (const [x, min, max] of [[importPct, 0, 100], [growthPct, -5, 10], [extraMW, 0, 500]]) {
+    if (!Number.isInteger(x) || x < min || x > max) throw RangeError('Outside scenario range.');
+  }
+  const base = rows.at(-1);
+  const demand = base.demand * (100 + growthPct) * 10;
+  const additional = extraMW * 8760;
+  const imports = base.imports * importPct * 10;
+  const other = (base.domestic - base.hydro) * 1000;
+  // Hold the source rounding residual fixed. It is not a supply source.
+  const rounding = (base.demand - base.domestic - base.imports) * 1000;
+  const scenarios = rows.map(({year, hydro}) => {
+    const balance = hydro * 1000 + other + rounding + imports + additional - demand;
+    const threshold = Math.max(0, Math.ceil((additional - balance) / 8760));
+    return {year, hydro, balance, threshold};
+  });
+  const covered = scenarios.filter(s => s.balance >= 0).length;
+  const minimum = Math.max(...scenarios.map(s => s.threshold));
+  return {demand, imports, additional, other, rounding, scenarios, covered, minimum};
+}
+
+function report(result) {
+  const {demand, imports, additional, other, rounding, scenarios} = result;
+  return ['hydro_year,hydro_mwh,non_hydro_mwh,rounding_adjustment_mwh,net_import_mwh,extra_mwh,demand_mwh,balance_mwh,minimum_total_extra_average_mw',
+    ...scenarios.map(s => [s.year, s.hydro * 1000, other, rounding, imports,
+      additional, demand, s.balance, s.threshold].join(','))].join('\r\n') + '\r\n';
+}
+const rows = ledger("year,hydro_gwh,domestic_gwh,net_import_gwh,demand_gwh\n2016,3310,9680,50,9730\n2017,3170,10830,220,11050\n2018,3990,11300,90,11390\n2019,3210,11809,200,12009\n2020,4230,12074,120,12194\n2021,3670,12898,270,13168\n2022,3040,13569,300,13869\n2023,2670,13554,890,14444\n2024,3100,14129,1490,15619\n2025,2932,15303,1524,16828\n");
+// END MODEL
+
+const el = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('en-GB', {maximumFractionDigits:2});
+const gwh = mwh => fmt(mwh / 1000);
+const signed = n => (n < 0 ? '−' : n > 0 ? '+' : '') + gwh(Math.abs(n));
+let selectedYear = 2023;
+const base = rows.at(-1);
+const state = () => solve(rows, +el('imports').value, +el('change').value, +el('mw').value);
+const bars = rows.map(({year}) => {
+  const button = document.createElement('button');
+  button.className = 'scenario';
+  button.innerHTML = '<span>' + year + '</span><span class="track"><i></i></span><span class="track"><i></i></span><span></span>';
+  button.addEventListener('click', () => { selectedYear = year; render(); });
+  el('chart').append(button);
+  return button;
+});
+
+function render() {
+  const r = state();
+  const chosen = r.scenarios.find(s => s.year === selectedYear);
+  const scale = Math.max(...r.scenarios.map(s => Math.abs(s.balance)), 1);
+  r.scenarios.forEach(({year, hydro, balance}, i) => {
+    const button = bars[i];
+    button.setAttribute('aria-pressed', year === selectedYear);
+    button.classList.toggle('short', balance < 0);
+    button.setAttribute('aria-label', year + ' hydro, ' + hydro + ' GWh. Balance ' + balance / 1000 + ' GWh');
+    button.lastElementChild.textContent = signed(balance);
+    button.querySelectorAll('i').forEach((bar, j) => {
+      const width = Math.max(0, (j ? balance : -balance) / scale * 100);
+      bar.style.width = width ? 'max(2px,' + width + '%)' : '0';
+    });
+  });
+  el('selected').textContent = selectedYear + ' hydro replay';
+  const b = chosen.balance;
+  el('result').innerHTML = gwh(Math.abs(b)) + '<span> GWh ' + (b < 0 ? 'gap' : b > 0 ? 'surplus' : 'gap') + '</span>';
+  const short = chosen.threshold - +el('mw').value;
+  el('cause').textContent = 'Hydro supplies ' + fmt(chosen.hydro) + ' GWh. ' +
+    (short > 0 ? 'Another ' + short + ' MW on average would close this gap.' : 'This scenario covers annual demand.');
+  el('importValue').textContent = el('imports').value + '%';
+  el('changeValue').textContent = (+el('change').value > 0 ? '+' : '') + el('change').value + '%';
+  el('mwValue').textContent = el('mw').value + ' MW';
+  el('importHint').textContent = gwh(r.imports) + ' of ' + fmt(base.imports) + ' GWh';
+  el('demandHint').textContent = gwh(r.demand) + ' GWh for the year';
+  el('extraHint').textContent = gwh(r.additional) + ' extra GWh over 8,760 hours';
+  el('cover').textContent = r.covered + ' of 10 replays cover demand';
+  el('limit').textContent = 'Minimum extra output to cover all ten · ' + r.minimum + ' MW on average';
+  el('replay').textContent = selectedYear + ' · ' + fmt(chosen.hydro) + ' GWh hydro · ' + el('result').textContent;
+  el('solve').textContent = 'Set ' + r.minimum + ' MW';
+  el('solve').disabled = r.minimum === +el('mw').value;
+  const entries = [
+    ['Domestic excluding hydro', r.other], [selectedYear + ' hydro', chosen.hydro * 1000],
+    ['Net imports', r.imports], ['Extra generation', r.additional], ['Rounding adjustment', r.rounding],
+    ['Demand', -r.demand], ['Annual balance', b]
+  ];
+  el('math').innerHTML = entries.map(([label, value]) =>
+    '<div><dt>' + label + '</dt><dd>' + signed(value) + ' GWh</dd></div>').join('');
+}
+document.querySelectorAll('input').forEach(input => input.addEventListener('input', render));
+el('solve').onclick = () => { el('mw').value = state().minimum; render(); };
+el('reset').onclick = () => {
+  document.querySelectorAll('input').forEach(input => input.value = input.defaultValue);
+  selectedYear = 2023;
+  render();
+};
+el('download').onclick = () => {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([report(state())], {type:'text/csv;charset=utf-8'}));
+  link.download = 'grid-balance-replays.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
+render();
+</script>
+</body>
+</html>
