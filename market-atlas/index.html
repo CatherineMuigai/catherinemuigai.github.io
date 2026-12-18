@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Which wholesale market would have cost less after transport? Compare Kenyan maize and potato prices across matched months.">
+<title>Market Atlas · Kenya wholesale prices</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132f29;--leaf:#145d49;--paper:#f6f6ef;--line:#d8ddd3;--lime:#dcfa80;--blue:#a3e0fb;--sub:#526962;--mono:ui-monospace,Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1220px;padding:20px 4% 34px;margin:auto}
+a{color:var(--leaf);text-underline-offset:4px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--leaf);min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,select:hover,input:hover{box-shadow:0 0 0 2px #6a998e}
+:focus-visible{outline:3px solid #db761e;outline-offset:3px}
+header,.spread,.row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.8px;align-items:center}
+.icon{background:var(--leaf);width:33px;height:33px;border-radius:9px;padding:6px}
+nav{display:flex;gap:18px;font-size:14px}
+h1,h2,p{margin:0}
+h1{font-family:Georgia,serif;font-weight:400;font-size:clamp(34px,4.4vw,66px);line-height:1.05;letter-spacing:-.045em;max-width:850px;margin:10px 0}
+h2{font-size:21px;letter-spacing:-.6px}
+p{color:var(--sub)}
+.intro{padding:26px 0 22px}
+.kicker,.stamp{font:700 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--leaf)}
+.filters{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:14px;align-items:end;margin-bottom:17px}
+label{font-size:14px;font-weight:600;min-width:0;display:block}
+select,input,.button{width:100%;display:block;border-radius:8px;background:#fff;border:1px solid #afbeb6;padding:10px;margin-top:5px;font-weight:500;font-size:15px;min-height:45px}
+.button{width:auto;background:transparent;font-weight:600}
+.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:16px}
+.card{padding:22px;border-radius:17px;background:white;border:1px solid var(--line);min-width:0}
+#map{color:white;background-color:#11372d;background-image:radial-gradient(#ffffff19 1px,transparent 1px);background-size:16px 16px;border-color:transparent}
+#map p{color:#cbdcd5;font-size:14px}
+#map .kicker{color:var(--lime)}
+#tiles{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.tile{display:grid;grid-template-columns:1fr auto;align-items:center;border:1px solid #557468;background:#20473c;color:white;border-radius:9px;padding:12px;text-align:left;font-weight:650;line-height:1.3;align-content:center}
+.tile small{font-weight:400;color:#c9ded5}
+.tile strong{grid-row:1/3;grid-column:2;font-size:17px;font-weight:600}
+.tile:disabled{opacity:.68;background:#17392f;cursor:default;box-shadow:none}
+.tile.a,.tile.b{color:#102f2b}
+.tile.a{background:var(--blue)}
+.tile.b{background:var(--lime)}
+.tile.a small,.tile.b small{color:#304f40}
+.tile i{font:700 13px var(--mono)}
+#coverage{font:13px var(--mono);color:#fff}
+.icon-a,.icon-b{display:inline-block;padding:2px 7px;border-radius:5px;font:700 13px var(--mono)}
+.icon-a{background:var(--blue)}.icon-b{background:var(--lime)}
+.pick{display:grid;grid-template-columns:1.9fr 1fr;gap:12px;margin:14px 0}
+.small,footer,details{font-size:14px}
+#result{background:#eff5e8;border-radius:10px;padding:15px;margin:15px 0 10px}
+#verdict{display:block;letter-spacing:-.8px;font-size:23px;line-height:1.2;margin-bottom:6px}
+.receipt{font-size:14px}
+.receipt strong{font:600 15px var(--mono)}
+.line{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:8px 0}
+.history{margin:16px 0}
+#calendar{display:grid;grid-template-columns:repeat(26,1fr);gap:3px;margin:18px 0 7px}
+.slot{height:36px;padding:0;border:1px solid #bccac1;border-radius:4px;background:#f3f3ed;font:600 12px var(--mono)}
+.slot[aria-pressed=true]{outline:2px solid #b14d20;outline-offset:1px}
+.slot[data-code=A]{background:var(--blue)}
+.slot[data-code=B]{background:var(--lime)}
+.slot[data-code=AB]{background:var(--leaf);color:white}
+.scroll{overflow:auto}
+@media(max-width:840px){#calendar{grid-template-columns:repeat(13,1fr)}}
+@media(max-width:510px){#calendar{grid-template-columns:repeat(7,1fr)}}
+#trend{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:8px;margin:18px 0 10px}
+.month{padding:12px 4px;border:1px solid var(--line);background:#f7f9f4;border-radius:10px;font-size:14px}
+.month[aria-pressed=true]{outline:2px solid var(--leaf)}
+.month b,.month span{display:block}
+.plot{position:relative;height:112px;margin:6px auto;background:linear-gradient(transparent 49%,#8a988b 49% 51%,transparent 51%)}
+.bar{position:absolute;width:38%;left:31%;border-radius:3px;background:#147350}
+.neg{background:#23739b}
+.note{font-size:14px;margin-top:10px;color:var(--sub)}
+details{margin:12px 0}
+summary{font-weight:700;padding:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:6px 4px}
+th:first-child,td:first-child{text-align:left}
+footer{padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.tile{display:block}.tile small,.tile strong{display:block}.tile strong{margin-top:4px}.grid{grid-template-columns:1fr 1.15fr}}
+@media(max-width:790px){.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr 1fr}.filters .button{width:100%}.card{padding:16px}#map{order:1}.intro{padding-top:18px}.tile{padding:10px}.pick{gap:8px}.filters{gap:9px}select,input{font-size:16px}.kicker{font-size:11px}}
+@media(max-width:410px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child,.filters .button{grid-column:1/-1}.pick{grid-template-columns:minmax(0,1fr) 96px}.tile{font-size:14px}.tile strong{font-size:16px}table{font-size:12px}nav{gap:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#dcfa80" stroke-width="2" d="M3 19L3 6 9 3 16 6 22 3 22 17 16 21 9 17Z M9 3V17M16 6V21"/></svg>Market Atlas</div>
+<nav><a href="#method">Method</a><a href="https://github.com/CatherineMuigai/market-atlas">Source code ↗</a></nav></header>
+<section class="intro"><div class="kicker">Kenya / Wholesale prices / Jan 2024 to Feb 2026</div>
+<h1>Is the cheaper market worth the trip?</h1>
+<p>Compare one crop at two markets. Change the transport costs, then see how often the same choice would have paid off.</p></section>
+<div class="filters">
+<label>Crop<select id="crop"><option value="Maize">White dry maize</option><option value="Potatoes">White Irish potatoes</option></select></label>
+<label>Month<select id="date"></select></label>
+<label>Load<select id="bags"></select></label>
+<button id="reset" class="button">Reset example</button>
+</div>
+<div class="grid">
+<section class="card" id="map">
+<div class="spread"><h2>Market map</h2><span id="coverage"></span></div>
+<p>Eight markets grouped by county. This is a schematic. Tile positions carry no distance information.</p>
+<div id="tiles"></div>
+<div class="kicker">Wholesale · KSh per kg</div><p>Choose a priced tile to change B. The dropdowns let you set either market, even when a quote is missing.</p>
+</section>
+<section class="card">
+<h2>Compare delivered costs</h2>
+<p class="small">Trip amounts are examples in KSh. Set one round trip per load.</p>
+<div class="pick">
+<label><span class="icon-a">A</span> Usual market<select id="a"></select></label>
+<label>Trip A<input type="number" min="0" max="100000" step="0.01" id="fa"></label>
+<label><span class="icon-b">B</span> Alternative<select id="b"></select></label>
+<label>Trip B<input type="number" min="0" max="100000" step="0.01" id="fb"></label>
+</div>
+<div class="receipt" id="receipt"></div>
+<div id="result" role="status"><strong id="verdict"></strong><p class="small" id="detail"></p></div>
+<div class="spread"><button id="pair" class="button">Show a matched month</button><span id="mass" class="stamp"></span></div>
+</section>
+</div>
+<section class="card history">
+<div class="spread"><h2>Would switching have paid off?</h2><span class="stamp" id="count"></span></div>
+<p id="summary"></p>
+<div id="calendar" role="group" aria-label="Monthly price coverage"></div>
+<p id="coverageKey" class="note">One cell per month from January 2024. AB means both markets reported a price. A dot means neither did. Pick any cell to check a month.</p>
+<div id="trend"></div>
+<p class="note" id="hint">Savings from choosing B, in KSh. Above zero favours B. Below zero favours A. Select a month to inspect it. Gaps in the calendar are omitted.</p>
+<details><summary>Inspect the original package prices and trip totals</summary>
+<p id="evidence"></p><div class="scroll"><table><thead><tr><th>Month</th><th>Bag A</th><th>Bag B</th><th>Total A</th><th>Total B</th></tr></thead><tbody id="table"></tbody></table></div></details>
+</section>
+<details id="method"><summary>How the calculation works</summary>
+<p>Each total equals the observed bag price multiplied by the bag count, plus one trip. The highest B trip cost that ties A is A’s total less B’s goods cost. We calculate in cents using package prices. Per-kilo rates are rounded for display only.</p>
+<p class="note">The chart compares only months with a wholesale price at both market IDs for the selected crop. Every month uses the same trial load and transport assumptions. Missing prices remain unknown. The sample is sparse, so the win count cannot predict future savings. Availability, quality, delivery capacity and actual fares may differ.</p>
+</details>
+<footer>Built by <a href="https://catherinemuigai.github.io/">Catherine Muigai</a> · Historical prices from the World Food Programme via <a href="https://data.humdata.org/dataset/wfp-food-prices-for-kenya">HDX</a> (CC BY-IGO). Filtered and reformatted from the <a href="https://github.com/CatherineMuigai/soko-ledger/blob/main/data/source.json">Soko Ledger snapshot</a>. No endorsement implied.</footer>
+</main>
+<script id="prices" type="application/json">{"markets":{"185":"Eldoret town (Uasin Gishu)","4626":"Kangemi (Nairobi)","5666":"Kathonzweni (Makueni)","5668":"Kaanwa (Tharaka Nithi)","5669":"Wakulima (Nakuru)","5670":"Karatina (Nyeri)","5671":"Kibuye (Kisumu)","5698":"Wakulima (Nairobi)"},"rows":[["2024-01","4626","Maize",420300],["2024-01","4626","Potatoes",300000],["2024-01","5666","Maize",459000],["2024-01","5669","Maize",410014],["2024-01","5669","Potatoes",314000],["2024-02","185","Maize",405000],["2024-02","185","Potatoes",231500],["2024-02","5668","Maize",225000],["2024-02","5670","Maize",320040],["2024-02","5698","Potatoes",400000],["2024-02","5669","Potatoes",379000],["2024-03","5670","Maize",279990],["2024-03","5666","Maize",270000],["2024-03","5698","Potatoes",200000],["2024-03","5669","Maize",358700],["2024-03","5669","Potatoes",472800],["2024-04","4626","Maize",468000],["2024-04","4626","Potatoes",275000],["2024-04","5670","Maize",270000],["2024-04","5666","Maize",270000],["2024-04","5698","Maize",387000],["2024-04","5669","Potatoes",538400],["2024-05","4626","Maize",365800],["2024-05","4626","Potatoes",298600],["2024-05","5666","Maize",270000],["2024-05","5698","Potatoes",232700],["2024-06","185","Maize",396000],["2024-06","185","Potatoes",242900],["2024-06","5670","Maize",400000],["2024-06","5666","Maize",270000],["2024-06","5669","Maize",340900],["2024-07","185","Potatoes",312500],["2024-07","4626","Potatoes",250000],["2024-07","5666","Maize",315000],["2024-07","5698","Potatoes",232200],["2024-08","185","Maize",378700],["2024-08","5666","Maize",315000],["2024-08","5698","Potatoes",258600],["2024-09","185","Potatoes",290000],["2024-09","5666","Maize",315000],["2024-09","5698","Potatoes",205100],["2024-10","5666","Maize",337500],["2024-10","5698","Potatoes",194450],["2024-12","4626","Maize",395010],["2024-12","5666","Maize",360000],["2024-12","5671","Maize",389970],["2024-12","5671","Potatoes",394000],["2025-01","4626","Maize",396000],["2025-01","5671","Maize",441630],["2025-01","5671","Potatoes",400000],["2025-02","4626","Maize",426024],["2025-02","4626","Potatoes",319286],["2025-03","4626","Potatoes",200000],["2025-03","5666","Maize",450000],["2025-03","5671","Maize",440010],["2025-03","5671","Potatoes",420000],["2025-04","185","Maize",427500],["2025-04","5671","Maize",450000],["2025-04","5671","Potatoes",467500],["2025-05","185","Potatoes",220850],["2025-05","4626","Potatoes",275000],["2025-05","5666","Maize",486000],["2025-05","5671","Maize",549990],["2025-05","5671","Potatoes",485000],["2025-05","5698","Potatoes",194100],["2025-06","5666","Maize",495000],["2025-07","4626","Maize",474975],["2025-07","5671","Maize",530010],["2025-07","5671","Potatoes",337500],["2025-08","4626","Maize",440010],["2025-08","5671","Maize",520020],["2025-09","5666","Maize",450000],["2025-09","5671","Potatoes",350000],["2025-10","4626","Potatoes",262500],["2025-11","5671","Maize",400000],["2025-11","5671","Potatoes",430000],["2026-01","5671","Maize",440010],["2026-01","5671","Potatoes",475000],["2026-02","4626","Maize",459990],["2026-02","5671","Maize",520020],["2026-02","5671","Potatoes",575000]]}</script>
+<script id="model">
+function atlas({markets,rows}) {
+  const prices = new Map();
+  for(const [month,id,crop,cents] of rows){
+    const key = [month,id,crop].join('/');
+    if(prices.has(key) || !(id in markets) || !Number.isSafeInteger(cents) || cents<=0)
+      throw Error('Invalid or repeated wholesale record '+key);
+    prices.set(key,cents);
+  }
+  const lookup = (month,id,crop) => prices.get([month,id,crop].join('/'));
+  const months = Array.from({length:26},(_,i)=> (2024+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0'));
+  function compare({a,b,crop,fa,fb,bags}){
+    if(a===b || ![a,b].every(id=>Object.hasOwn(markets,id))) throw Error('Choose two different markets.');
+    if(!Number.isInteger(bags) || bags<1 || bags>10) throw Error('Select one to ten bags.');
+    if(![fa,fb].every(x=>Number.isSafeInteger(x)&&x>=0&&x<=10000000)) throw Error('Enter both trip amounts from 0 to 100,000 KSh with up to two decimal places.');
+    return months.map(month=>{
+      const pa=lookup(month,a,crop), pb=lookup(month,b,crop);
+      const ta=pa===undefined?null:pa*bags+fa;
+      const tb=pb===undefined?null:pb*bags+fb;
+      if(ta===null || tb===null) return {month,pa,pb,ta,tb,saving:null};
+      return {month,pa,pb,ta,tb,saving:ta-tb,limit:ta-pb*bags};
+    });
+  }
+  return {compare,lookup,months};
+}
+</script>
+<script>
+const $ = id=>document.getElementById(id);
+const data=JSON.parse($('prices').textContent);
+const model=atlas(data);
+const names=data.markets;
+const order=['5671','5666','4626','5698','5669','5670','5668','185'];
+const money = cents => (cents/100).toLocaleString('en-KE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const label = m => new Date(m+'-15T00:00:00Z').toLocaleDateString('en-GB',{year:'numeric',month:'short',timeZone:'UTC'});
+const option=(v,l)=>'<option value="'+v+'">'+l+'</option>';
+const kg=()=>$('crop').value==='Maize'?90:50;
+for(const id of ['a','b']) $(id).innerHTML=order.map(k=>option(k,names[k])).join('');
+$('date').innerHTML=[...model.months].reverse().map(m=>option(m,label(m))).join('');
+function loads(n){
+  $('bags').innerHTML=Array.from({length:10},(_,i)=>option(i+1,(i+1)+' × '+kg()+' kg')).join('');
+  $('bags').value=n;
+}
+function reset(){
+  $('a').value='5671'; $('b').value='4626'; $('fa').value='250'; $('fb').value='750';
+  $('crop').value='Maize'; $('date').value='2026-02'; loads(1); render();
+}
+function fare(id) {
+  const input=$(id);
+  return !input.value || !input.validity.valid ? NaN : Math.round(input.valueAsNumber*100);
+}
+function render(){
+  const month=$('date').value;
+  const a=$('a').value,b=$('b').value,crop=$('crop').value,bags=Number($('bags').value);
+  const fa=fare('fa'),fb=fare('fb');
+  for(const id of ['a','b']) for(const o of $(id).options) o.disabled=o.value===(id==='a'?b:a);
+  $('mass').textContent=bags*kg()+' KG';
+  let coverage=0;
+  const active=document.activeElement?.dataset?.market;
+  $('tiles').innerHTML=order.map(id=>{
+    const cents=model.lookup(month,id,crop);
+    if(cents) coverage++;
+    const role=id===a?'a':id===b?'b':'';
+    const [title,county]=names[id].slice(0,-1).split(' (');
+    return '<button class="tile '+role+'" data-market="'+id+'" '+(!cents || role?'disabled':'')+'><span>'+
+        (role?'<i>'+role.toUpperCase()+' · </i>':'')+title+'</span><small>'+county+'</small><strong>'+
+        (cents?money(cents/kg()):'N/A')+'</strong></button>';
+  }).join('');
+  if(active) $('b').focus({preventScroll:true});
+  $('coverage').textContent=coverage+' of 8 priced';
+  $('pair').hidden=true;
+  $('hint').hidden=true;
+  $('coverageKey').hidden=true;
+  for(const id of ['table','trend','receipt','detail','count','evidence','summary','calendar']) $(id).replaceChildren();
+  let all;
+  try{all=model.compare({a,b,crop,fa,fb,bags});}
+  catch(e){ $('verdict').textContent=e.message; $('summary').textContent='Waiting for valid trip amounts.';return; }
+  const current=all.find(r=>r.month===month);
+  const matched=all.filter(r=>r.saving!==null);
+  const {pa,pb,ta,tb,saving,limit}=current;
+  $('receipt').innerHTML=[[pa,fa,ta,'A'],[pb,fb,tb,'B']].map(([p,f,t,l])=>
+    '<div class="line"><span>'+l+' · '+(t===null?'No quote':bags+' × '+money(p)+' + '+money(f))+'</span><strong>'+
+    (t===null?'Unknown':'KSh '+money(t))+'</strong></div>').join('');
+  if(saving===null){
+    $('verdict').textContent='No comparison for '+label(month);
+    $('detail').textContent='Missing '+(!pa&&!pb?'both prices':!pa?'the price at A':'the price at B')+'. '+(matched.length?'Choose a month with both prices.':'Try a different market or crop.');
+    if(matched.length){
+      $('pair').hidden=false;
+      $('pair').textContent='Use '+label(matched.at(-1).month);
+      $('pair').onclick=()=>{ $('date').value=matched.at(-1).month;render();$('date').focus(); };
+    }
+  }else{
+    $('verdict').textContent=saving===0?'Both totals are equal':(saving>0?'B':'A')+' saves KSh '+money(Math.abs(saving));
+    $('detail').textContent=limit<0?'Even a free trip to B would cost KSh '+money(-limit)+' more overall.':'B ties A at a trip cost of KSh '+money(limit)+'. '+(limit===0?'Any positive trip cost favours A.':'Below that, B costs less.');
+  }
+  const wins=matched.filter(r=>r.saving>0).length;
+  const ties=matched.filter(r=>r.saving===0).length;
+  $('count').textContent=matched.length+' / '+all.length+' months matched';
+  $('summary').textContent=matched.length?'B costs less in '+wins+' of '+matched.length+' matched months. A costs less in '+(matched.length-wins-ties)+'. '+(ties?ties+' tied.':''):'These two markets share no months for this crop. No winner can be inferred.';
+  $('coverageKey').hidden=false;
+  $('calendar').innerHTML=all.map(r=>{
+    const code=(r.pa?'A':'')+(r.pb?'B':'')||'·';
+    const caption=label(r.month)+' / '+({A:'Only A',B:'Only B',AB:'Both markets','·':'Neither market'})[code];
+    return '<button data-month="'+r.month+'" class="slot" data-code="'+code+'" title="'+caption+'" aria-label="'+caption+'" aria-pressed="'+(r.month===month)+'">'+code+'</button>';
+  }).join('');
+  $('evidence').textContent='KSh for '+kg()+' kg bags · A is '+names[a]+'. B is '+names[b]+'. Each source date falls on the 15th of the listed month.';
+  const max=Math.max(1,...matched.map(r=>Math.abs(r.saving)));
+  $('hint').hidden=!matched.length;
+  $('trend').innerHTML=matched.map(r=>{
+    const up=r.saving>=0;
+    const height=Math.abs(r.saving)/max*49;
+    return '<button data-month="'+r.month+'" class="month" aria-pressed="'+(r.month===month)+'">'+
+      '<b>'+label(r.month)+'</b><span class="plot"><span class="bar '+(up?'':'neg')+'" style="height:'+height+'%;'+
+      (up?'bottom':'top')+':50%"></span></span><span>'+(r.saving>0?'+':'')+money(r.saving)+'</span></button>';
+  }).join('');
+  $('table').innerHTML=matched.map(r=>'<tr><td>'+label(r.month)+'</td>'+[r.pa,r.pb,r.ta,r.tb].map(x=>'<td>'+money(x)+'</td>').join('')+'</tr>').join('');
+}
+$('tiles').onclick=e=>{
+  const button=e.target.closest('button');
+  if(button&&!button.disabled){$('b').value=button.dataset.market;render();}
+};
+$('calendar').onclick=$('trend').onclick=e=>{
+  const m=e.target.closest('button')?.dataset.month;
+  if(m){$('date').value=m;render();$('date').focus();}
+};
+for(const id of ['a','b','date','bags']) $(id).onchange=render;
+for(const id of ['fa','fb']) $(id).oninput=render;
+$('crop').onchange=()=>{loads($('bags').value);render();};
+$('reset').onclick=reset;
+reset();
+</script>
+</body>
+</html>
