@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081621">
+<title>Who gets the crew first? | Relay field guide</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--page:#081621;--card:#102534;--edge:#294251;--body:#c1d1db;--ice:#f0f8fa;--mint:#88edcf;--amber:#ffcd8b;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:var(--page);color:var(--body);font:17px/1.57 "Segoe UI",Arial,sans-serif}
+main,header,footer{width:min(1120px,92%);margin:auto}
+header,footer,.row,.links,.brand,.open,.choices,.tag,.inline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{padding:20px 0;border-bottom:1px solid var(--edge)}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.06em;color:var(--ice);gap:9px}
+.brand span{font-weight:400;color:var(--body);padding-left:12px;margin-left:5px;border-left:1px solid var(--edge);letter-spacing:0;font-size:15px}
+.brand svg{width:33px;color:var(--mint)}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+.links{gap:22px;font-size:15px}.links a:not(.open){color:var(--body);text-decoration:none}.links a:hover{text-decoration:underline}
+.open{border:1px solid var(--edge);padding:9px 14px;border-radius:8px;font-weight:600;text-decoration:none;gap:8px;color:var(--mint)}
+.open:hover{background:#173642}.open svg{width:16px}
+section{display:grid;grid-template-columns: minmax(0,.91fr) minmax(0,1.09fr);gap:clamp(28px,6vw,88px);padding:clamp(36px,5.4vw,76px) 0;border-bottom:1px solid var(--edge);align-items:start}
+section:first-of-type{align-items:center}
+h1,h2,h3,p{margin:0}h1,h2,h3,strong{color:var(--ice)}
+h1,h2{line-height:1.04;text-wrap:balance;letter-spacing:-.05em}h1{font-size:clamp(48px,6.35vw,81px);font-weight:730}h1 em{font:italic 1.04em/.97 Georgia,serif;color:var(--mint)}
+h2{font-size:clamp(33px,4vw,49px);font-weight:670}h3{font-size:20px;line-height:1.3;letter-spacing:-.025em}
+p{margin-top:14px}b{color:var(--ice)}.tag,.caption{font:600 12px/1.45 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mint)}
+.tag{margin-bottom:18px}.tag:before{content:"";height:2px;width:25px;background:currentColor}.caption{color:#a4bcc9;letter-spacing:.062em}
+.explain{padding-left:15px;border-left:2px solid var(--mint);font-size:16px;margin-top:22px}
+.small,details{font-size:15px}.small{color:#a8beca}
+.panel{background:var(--card);padding:clamp(18px,3vw,30px);border-radius:19px;border:1px solid var(--edge);min-width:0}
+.case{background:linear-gradient(135deg,#133340,var(--card) 62%)}
+.box{padding-top:18px;margin-top:20px;border-top:1px solid #334b5a}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:21px}
+button{cursor:pointer;font:inherit;background:#0b1d2a;color:var(--ice);border:1px solid #456070;border-radius:11px;padding:10px 14px}
+button:hover,.open:hover{border-color:var(--mint)}button[aria-pressed=true]{background:#193e3c;border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.job{display:block;text-align:left;padding:18px}
+.job b{display:block;font-size:clamp(21px,2.25vw,30px);letter-spacing:-.04em;line-height:1.1;margin:13px 0 4px}
+.job span{display:block;font-size:15px;color:var(--body)}
+.job small{display:flex;justify-content:space-between;align-items:center;font:bold 14px var(--mono);color:var(--mint)}
+.job small:after{content:"";border-radius:50%;width:11px;height:11px;border:1px solid #76939e}
+.job[aria-pressed=true] small:after{background:var(--mint);border-color:var(--mint);box-shadow:inset 0 0 0 2px #193e3c}
+input[type=range]{display:block;width:100%;margin:10px 0 4px;min-height:30px;accent-color:var(--mint);cursor:pointer}
+.numbers,output,code,time{font-family:var(--mono);font-variant-numeric:tabular-nums}
+output,.mint{color:var(--mint)}
+#result{font-size:21px;line-height:1.28;color:var(--mint);margin-top:20px}
+.strip{height:9px;border-radius:2px;background:#284352;overflow:hidden;margin:6px 0 15px}
+.strip i{display:block;height:100%;background:var(--mint)}.strip i.costlier{background:var(--amber)}
+.presets{gap:8px}.presets button{font-size:14px;padding:6px 13px}
+details{margin-top:16px}summary{color:var(--mint);font-weight:600;cursor:pointer}details p{margin-top:10px}
+.log{margin:12px 0 16px}
+.entry{display:grid;grid-template-columns:54px 47px 1fr;gap:10px;align-items:baseline;font-size:15px;padding:12px 0;border-bottom:1px solid var(--edge)}
+time{font-size:14px;color:#a5bdc9}.id{font:bold 14px var(--mono);color:var(--amber)}
+.choices{gap:10px;margin-top:14px}.choices button{flex:1;font-weight:600}
+code{font-size:.93em;color:#c6ebe9;overflow-wrap:anywhere}
+.code{display:block;background:#06121c;margin:10px 0 0;padding:11px 13px;border-radius:8px;white-space:pre-wrap;font:14px/1.6 var(--mono)}
+.beat{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:11px 0}.beat time{color:var(--mint)}
+.strip + .row,.row + .strip{font-variant-numeric:tabular-nums}
+.action{margin-top:19px;display:inline-flex;background:var(--mint);color:#092b27;border-color:transparent}
+.action:hover{color:var(--mint)}
+footer{padding:24px 0 34px;font-size:14px}
+@media(max-width:800px){section{grid-template-columns:1fr;gap:25px}.links a:not(.open){display:none}h1{max-width:14ch}.panel{max-width:680px}main,header,footer{width:min(92%,680px)}section:first-of-type{align-items:start}}
+@media(max-width:465px){body{font-size:16px}.brand span{display:none}h1{font-size:46px}.job{padding:13px 10px}.job span,.job small{font-size:13px}.options{gap:8px}.panel{padding:16px}.row{gap:6px}.entry{gap:6px}.caption{font-size:11px}header{padding:14px 0}.links{gap:8px}.open{padding:8px 11px}.beat{grid-template-columns:63px 1fr}}
+@media print{body{print-color-adjust:exact;font-size:13px}section{padding:20px 0;break-inside:avoid}header nav,.action,.presets{display:none}h1{font-size:42px}h2{font-size:28px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 24 15 10 23 24 32 9"/><circle cx="4" cy="24" r="3" fill="#081621"/><circle cx="15" cy="10" r="3" fill="#081621"/><circle cx="23" cy="24" r="3" fill="#081621"/><circle cx="32" cy="9" r="3" fill="#081621"/></svg>
+    Relay <span>Field guide</span>
+  </div>
+  <nav class="links" aria-label="Field guide"><a href="#counts">The data</a><a href="#code">The code</a><a href="#story">The pitch</a><a class="open" href="./index.html">Open Relay <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 15 15 3M4 3h11v11"/></svg></a></nav>
+</header>
+<main>
+<section id="start">
+  <div>
+    <div class="tag">01 / First minute</div>
+    <h1>Who gets the crew <em>first?</em></h1>
+    <p>You’re on the evening shift at an internet provider. Two areas lose service. You have one repair crew. Which job should they take first to keep the total wait as low as possible?</p>
+    <p class="explain"><strong>One line-minute</strong> means one internet connection down for one minute. Ten lines down for six minutes cost 60 line-minutes.</p>
+    <p class="small">Got a minute? Try the two jobs. The full guide takes about seven minutes. Everything here works offline.</p>
+  </div>
+  <div class="panel case">
+    <div class="row"><h3>Pick the first repair</h3><span class="caption">Practice data</span></div>
+    <div class="options" role="group" aria-label="Choose the job to repair first">
+      <button type="button" class="job" id="chooseA" aria-pressed="false"><small>Job A</small><b>50 lines</b><span>20 min to fix</span></button>
+      <button type="button" class="job" id="chooseB" aria-pressed="false"><small>Job B</small><b>20 lines</b><span id="bTime">4 min to fix</span></button>
+    </div>
+    <p class="small">Both faults start together. All lines on a job come back when that repair ends. Ignore travel time for this exercise.</p>
+    <noscript><p>Fix B first and the total wait falls from 1,480 to 1,280 line-minutes. The quick repair clears 20 lines in just four minutes. Enable JavaScript to try other repair times.</p></noscript>
+    <div id="comparison" hidden>
+      <h3 id="result" aria-live="polite"></h3>
+      <p class="small" id="why"></p>
+      <div class="box">
+        <div class="row small"><strong>A first</strong><span id="aLoss" class="numbers"></span></div>
+        <div class="strip" aria-hidden="true"><i id="barA"></i></div>
+        <div class="row small"><strong>B first</strong><span id="bLoss" class="numbers"></span></div>
+        <div class="strip" aria-hidden="true"><i id="barB"></i></div>
+        <details><summary>Show me the arithmetic</summary><p id="mathA"></p><p id="mathB"></p><p>The second area waits through <strong>both</strong> repairs. That’s why we multiply its line count by the combined duration.</p></details>
+      </div>
+      <div class="box">
+        <div class="row"><label for="minutes">B’s repair time</label><output id="bMinutes" for="minutes">4 min</output></div>
+        <input type="range" id="minutes" min="1" max="20" value="4" step="1">
+        <div class="inline presets"><button type="button" data-min="4">4 min</button><button type="button" data-min="8">8 min</button><button type="button" data-min="12">12 min</button></div>
+        <p class="small">Try 8 minutes, then 12. See when the other order starts saving time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="counts">
+  <div>
+    <div class="tag">02 / Two minutes</div>
+    <h2>Three reports. How many lines?</h2>
+    <p>A customer calls twice about the same fault. The support team handled two reports. The technician still has one connection to restore.</p>
+    <p>In this practice log, monitoring shows <strong>24 lines offline</strong>. Only a few customers have contacted support. See if you can separate those numbers.</p>
+    <details><summary>What should I check in Relay?</summary><p>Open the fictional replay at <strong>18:36 EAT</strong>. Of the eight zones, Garden Estate, Lakeside and Market Road have active incidents. Garden Estate has 48 reports from 39 distinct callers, but the outage affects 312 lines. Relay counts each caller once per incident, even if they switch channels.</p><p>Across the network, 87 reports have arrived since 18:00. That includes eight reports from an earlier incident that’s already closed. Only 79 belong to the three active incidents. Check the time window before comparing totals.</p></details>
+  </div>
+  <div class="panel">
+    <div class="row"><h3>Incoming reports</h3><span class="caption">Example log</span></div>
+    <div class="log">
+      <div class="entry"><time>18:03</time><span class="id">L17</span><span>Connection dropped.</span></div>
+      <div class="entry"><time>18:04</time><span class="id">L17</span><span>Still offline after a restart.</span></div>
+      <div class="entry"><time>18:05</time><span class="id">L23</span><span>Lost service too.</span></div>
+    </div>
+    <strong id="countQ">How many distinct lines reported a fault?</strong>
+    <div class="choices" role="group" aria-labelledby="countQ">
+      <button type="button" data-count="3" aria-pressed="false">3</button>
+      <button type="button" data-count="2" aria-pressed="false">2</button>
+      <button type="button" data-count="24" aria-pressed="false">24</button>
+    </div>
+    <p id="feedback" class="small" aria-live="polite">The middle column is the connection ID. Look for repeats.</p>
+    <details><summary>How would I do this in SQL?</summary><p>Imagine a table called <code>reports</code> with just those three rows. SQL is a language for asking questions about tables.</p>
+      <code class="code">SELECT COUNT(*) AS reports,
+       COUNT(DISTINCT line_id) AS lines
+FROM reports</code>
+      <p>The first count includes all three rows. The second counts each ID once, giving two. Neither count tells us how many lines are offline. We need the monitoring data for that.</p>
+    </details>
+  </div>
+</section>
+<section id="code">
+  <div>
+    <div class="tag">03 / Two minutes</div>
+    <h2>Follow one number through the app.</h2>
+    <p>Move the time slider. The position is a number from 0 to 60. The clock shows that many minutes after 18:00 in East Africa Time.</p>
+    <p><strong>React</strong> builds what you see in the browser. It remembers the selected minute in a value called <em>state</em>. When the value changes, React can redraw the parts that depend on it.</p>
+    <p><strong>Node.js</strong> runs JavaScript outside your browser. In the server version of Relay, it receives a request, calculates the result and sends it back.</p>
+    <details><summary>Where do the notes go?</summary><p>The server version saves notes in SQLite, a database stored in a file on the computer running Node. Opening the offline demo directly doesn’t start Node or write to that database.</p></details>
+  </div>
+  <div class="panel">
+    <div class="row"><h3>Trace a request</h3><span class="caption">Local example</span></div>
+    <div class="box">
+      <div class="row"><label for="replay">Selected time</label><output id="clock" for="replay">18:36 EAT</output></div>
+      <input type="range" min="0" max="60" step="1" value="36" id="replay">
+      <div class="row small"><time>18:00</time><time>19:00</time></div>
+      <p class="small" id="traceIntro">Try 18:45. The same number travels through three places.</p>
+    </div>
+    <div class="box">
+      <div class="caption">React · src/App.jsx</div>
+      <code class="code" id="uiState">setMinute(36)</code>
+      <p class="small">This example tells React to remember the new minute.</p>
+    </div>
+    <div class="box">
+      <div class="caption">Node.js · server.mjs</div>
+      <code class="code" id="api">GET /api/replay?minute=36</code>
+      <p class="small">GET asks for information. An API is the set of requests an app accepts and the replies it promises.</p>
+    </div>
+    <div class="box">
+      <div class="caption">Calculation · src/engine.mjs</div>
+      <code class="code" id="engine">snapshot(36)</code>
+      <p class="small">This function works out what the network looked like at that minute. The examples here show the request without sending it.</p>
+    </div>
+    <details><summary>How does the crew order get compared?</summary>
+      <p><code>POST /api/dispatch</code> takes a minute and a proposed order of incident IDs. The server calls <code>compareDispatch(minute, order)</code>. The same maths from the first exercise lets you compare the wait across possible orders.</p>
+      <p>Look for this calculation inside <code>schedule</code> in the engine file.</p>
+      <code class="code">const cost = lines * (finish - minute)</code>
+      <p>The star means multiply. Subtract the time you started planning from the time the repair ends to find the remaining wait, including time spent waiting for the crew.</p>
+    </details>
+  </div>
+</section>
+<section id="story">
+  <div>
+    <div class="tag">04 / Two minutes</div>
+    <h2>Would you send the crew?</h2>
+    <p>Open Relay at 18:36. Garden Estate has the highest priority. Compare the repair orders and tell a supervisor which job you’d take first. Give one reason you might change your mind.</p>
+    <details><summary>Check my answer for 18:36</summary>
+      <p>Sending the crew to Garden Estate, Lakeside and then Market Road gives <b>10,134 line-minutes</b>. Putting Lakeside first and Garden Estate second brings that down to <b>9,222</b>.</p>
+      <p>Lakeside’s 108 lines come back 20 minutes earlier. Garden Estate’s 312 lines wait four extra minutes. Market Road finishes at the same time in both orders.</p>
+      <p><strong>108 × 20 − 312 × 4 = 912 line-minutes saved.</strong> This is combined waiting time across connections. The crew still works 31 minutes in either order.</p>
+    </details>
+    <p class="explain">The comparison is a forecast. Moving the replay forward shows what happened in the simulation. Those are two different questions.</p>
+    <details><summary>A three-minute change that reverses the decision</summary>
+      <p>At 18:36 open <strong>Dispatch planner</strong>, then <strong>Minimise downtime</strong>. Expand <strong>Change repair times</strong>. Change Lakeside from 4 to 7 minutes and press <strong>Minimise downtime</strong> again.</p>
+      <p>At four minutes, Lakeside restores 108 ÷ 4 = 27 lines per repair minute. At seven, it restores about 15.43. Garden Estate restores 312 ÷ 20 = 15.6, so it now goes first. The new difference is only 24 line-minutes. That’s a good reason to ask the crew how confident they are about the estimate.</p>
+    </details>
+    <a class="open action" href="./index.html">Try the evening shift <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="panel">
+    <h3>Try a 20-second edit</h3>
+    <p class="small">Use three screen recordings. You can tell the story with captions alone.</p>
+    <div class="box">
+      <div class="beat"><time>00–04s</time><span><b>Set the scene.</b> Pause at 18:36. Put “Three outages. One crew.” over the network.</span></div>
+      <div class="beat"><time>04–14s</time><span><b>Show the decision.</b> Change the queue. Hold the two wait totals on screen long enough to read them.</span></div>
+      <div class="beat"><time>14–20s</time><span><b>Give your call.</b> Name the first repair and one thing you’d check before dispatch. Label the footage as a simulation.</span></div>
+    </div>
+    <details class="box"><summary>Interview practice · Why might the model be wrong?</summary>
+      <p>Answer aloud first. Then compare your reasoning with this example.</p>
+      <p>“The simulation counts total waiting time across connections. It treats every line equally. I’d check whether any essential service depends on the affected network and confirm the crew’s travel time before choosing the first repair.”</p>
+      <p>Use your own example from the replay. Say which parts you tested yourself, where you used help, and what you would need to verify with a real provider.</p>
+    </details>
+  </div>
+</section>
+<footer><span>Relay · Fictional training scenarios · No internet required</span><a href="#start">Back to the first repair ↑</a></footer>
+</main>
+<script>
+const el = id => document.getElementById(id)
+const text = (id, value) => { el(id).textContent = value }
+const format = n => n.toLocaleString('en-US')
+let firstJob = null
+
+function showComparison(){
+  const minutesB = Number(el('minutes').value)
+  const combined = 20 + minutesB
+  const aFirst = 50 * 20 + 20 * combined
+  const bFirst = 20 * minutesB + 50 * combined
+  const saved = Math.abs(aFirst - bFirst)
+  const better = aFirst < bFirst ? 'A' : 'B'
+  text('bTime', minutesB + ' min to fix')
+  text('bMinutes', minutesB + ' min')
+  text('result', saved === 0 ? 'Both orders give the same total wait.' :
+    'Fixing ' + better + ' first saves ' + format(saved) + ' line-minutes.')
+  text('why', !saved ? 'At eight minutes the two repairs restore lines at the same average rate. You can use priority to break the tie.' :
+    (firstJob === better ? 'Your pick gives the shorter total wait. ' : 'Try the other order. ') +
+    'If A goes first, 20 lines wait an extra 20 minutes. If B goes first, 50 lines wait an extra ' + minutesB + (minutesB === 1 ? ' minute.' : ' minutes.'))
+  text('aLoss', format(aFirst) + ' line-min')
+  text('bLoss', format(bFirst) + ' line-min')
+  text('mathA', 'A first. 50 × 20 + 20 × ' + combined + ' = ' + format(aFirst) + ' line-minutes.')
+  text('mathB', 'B first. 20 × ' + minutesB + ' + 50 × ' + combined + ' = ' + format(bFirst) + ' line-minutes.')
+  const scale = 2400
+  for(const [name,total] of [['A',aFirst],['B',bFirst]]){
+    const bar = el('bar' + name)
+    bar.style.width = 100 * total / scale + '%'
+    bar.classList.toggle('costlier', total > Math.min(aFirst,bFirst))
+    el('choose' + name).setAttribute('aria-pressed',String(name === firstJob))
+  }
+}
+for(const name of ['A','B']){
+  el('choose' + name).addEventListener('click', () => {
+    firstJob = name
+    el('comparison').hidden = false
+    showComparison()
+  })
+}
+el('minutes').addEventListener('input',showComparison)
+document.querySelectorAll('[data-min]').forEach(button => button.addEventListener('click', () => {
+  el('minutes').value = button.dataset.min
+  showComparison()
+}))
+const countFeedback = {
+  2:'Exactly. L17 and L23 reported trouble. Three reports came from two lines, while monitoring showed 24 offline.',
+  3:'That counts the messages. L17 contacted support twice. How many IDs remain if you count each one once?',
+  24:'That counts every offline line. Only the IDs in the log actually contacted support. Try again.'
+}
+const counts = document.querySelectorAll('[data-count]')
+counts.forEach(button => button.addEventListener('click', () => {
+  counts.forEach(item => item.setAttribute('aria-pressed',String(item === button)))
+  text('feedback',countFeedback[button.dataset.count])
+}))
+function trace(){
+  const minute = Number(el('replay').value)
+  const time = (18 + Math.floor(minute / 60)) + ':' + String(minute % 60).padStart(2,'0') + ' EAT'
+  text('clock',time)
+  el('replay').setAttribute('aria-valuetext',time)
+  text('uiState','setMinute(' + minute + ')')
+  text('api','GET /api/replay?minute=' + minute)
+  text('engine','snapshot(' + minute + ')')
+  text('traceIntro',minute === 45 ? 'Yes. Minute 45 appears in all three steps below.' :
+    'Try 18:45. The same number travels through three places.')
+}
+el('replay').addEventListener('input',trace)
+trace()
+</script>
+</body>
+</html>
