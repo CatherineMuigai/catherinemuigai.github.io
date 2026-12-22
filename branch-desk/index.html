@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" data-mode="demo">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Branch Desk · Printer support</title>
+<meta name="description" content="Investigate repeat printer faults, log a follow-up and hand over an open support queue across three fictional Kenyan branches.">
+<style>*{box-sizing:border-box} :root{--bg:#f5f6f0;--dark:#123934;--ink:#19332e;--teal:#187057;--muted:#526863;--line:#dae1d9;--orange:#b04b23;--radius:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{padding:11px 18px;border:1px solid transparent;border-radius:10px;background:var(--teal);color:white;font-weight:650}
+button:hover{filter:brightness(.94)}button:disabled{opacity:.56;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e2ab37;outline-offset:2px}
+.wrap{width:min(1140px,94%);margin:auto}header{background:var(--dark);color:#fff}
+.top,.line,footer,.brand,.actions,.examples,.filters,.kpis,.pair,.askline,.toggle,.bar{display:flex;align-items:center;gap:10px}
+.top,.line,footer{justify-content:space-between}.top{padding:16px 0}.brand{font-size:21px;font-weight:700;letter-spacing:-.5px}
+.tag,.mode,.out{font-size:12px;border-radius:99px;padding:5px 10px;background:#ecf2ed;color:#355349;font-weight:600;width:max-content}
+.tag{background:#234e47;color:#d9efdb}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,4vw,42px);letter-spacing:-1.7px;line-height:1.15;margin:3px 0}h2{font-size:21px;letter-spacing:-.55px}h3{font-size:15px}
+small,.labels,legend{font:700 12px/1.3 Consolas,monospace;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.title{padding:30px 0 24px}.plain{border-color:#b7c9bf;background:#fff;color:var(--dark)}.link,.close{color:var(--teal);background:none;padding:5px 6px;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:18px}.card{background:white;padding:24px;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 5px #142f2605;min-width:0}
+.kpis{gap:6px;margin:12px 0 17px}.kpis button{flex:1;text-align:left;border:0;background:#f5f8f5;color:var(--muted);padding:8px 10px;font-size:12px;white-space:nowrap;line-height:1.25}.kpis strong{display:block;font:600 27px/1.35 "Segoe UI",sans-serif;letter-spacing:-1px;color:var(--dark)}
+.kpis button:nth-child(2){background:#fff0df}.kpis button:nth-child(2) strong{color:var(--orange)}
+.bar{padding:5px 0;width:100%;background:none;color:var(--ink);font-weight:500;text-align:left;font-size:14px}.bar:hover,.row:hover{background:#f4f8ee}
+.bar strong{min-width:66px}.bar span:last-child{min-width:102px;text-align:right;font-size:13px;color:var(--muted)}
+progress{flex:1;width:30px;min-width:10px;appearance:none;height:9px;border:0;border-radius:8px;overflow:hidden;background:#edf2eb}progress::-webkit-progress-bar{background:#edf2eb}progress::-webkit-progress-value{background:#358775;border-radius:8px}progress::-moz-progress-bar{background:#358775}
+.hint,.toggle,footer{font-size:13px;color:var(--muted)}.hint{margin-top:13px}
+input,select,textarea{padding:10px 12px;min-width:0;background:white;border:1px solid #cbd7cf;border-radius:8px;width:100%}
+.askline{margin-top:15px;gap:6px}.examples{gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.examples button,.sources button{padding:5px 8px;background:#eff5ec;color:var(--teal);font-size:12px}
+.toggle{gap:6px;flex-wrap:wrap;cursor:pointer}.toggle input{width:auto;accent-color:var(--teal);margin:0}.toggle span{color:#66756e}
+#result{margin-top:15px;border-top:1px solid var(--line);overflow:auto;max-height:245px;overflow-wrap:anywhere;font-size:14px}#result p{white-space:pre-line;margin-top:12px}.sources{display:flex;gap:4px;flex-wrap:wrap;margin-top:10px}
+.queue{margin-top:18px;scroll-margin-top:16px}#count{color:var(--muted);font-size:14px;font-weight:500;margin-left:8px}
+.filters{margin:18px 0}.filters input{flex:2.4}.filters select{flex:1}
+.row{display:grid;grid-template-columns:76px 105px 1fr 106px 100px 16px;gap:12px;text-align:left;width:100%;color:var(--ink);padding:14px 9px;align-items:center;font:400 14px/1.45 'Segoe UI',sans-serif;background:white;border:0;border-top:1px solid var(--line);border-radius:0}
+.row.labels{background:#f6f8f4;padding:10px 9px;font:600 12px/1.35 Consolas,monospace;color:var(--muted)}.description{min-width:0}.description span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);margin-top:3px}
+.code{font:700 14px Consolas,monospace;color:var(--teal)}.out.open{background:#ffeddc;color:#983a17}.out.remote{background:#e3f5e8;color:#186143}.out.site{background:#e9ecfb;color:#394785}
+footer{padding:17px 0 30px;flex-wrap:wrap}
+dialog{width:min(535px,96%);max-height:93dvh;border:0;border-radius:18px;color:var(--ink);padding:24px}dialog::backdrop{background:#0a29267f}dialog .close{font-size:24px;line-height:1}dialog h2{font-size:26px;margin-bottom:13px}
+dialog label{display:block;font-size:14px;font-weight:600;margin:10px 0}dialog input,dialog select,textarea{font-weight:400;margin-top:4px}textarea{min-height:80px;resize:vertical}
+fieldset{margin:12px 0;padding:0;border:none;min-width:0}legend{padding:5px 0 0}.pair label{flex:1;min-width:0}#detail{overflow-wrap:anywhere}#detail p{white-space:pre-wrap}
+#detail article{margin:14px 0;border-left:3px solid #c9e1d3;padding:0 0 0 14px;font-size:14px}#detail article p{margin-top:7px}
+#save{margin-top:14px;width:100%}[role=alert]{padding:12px;border-radius:9px;color:#852f16;background:#fff0de;margin:8px 0}#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 20px;background:var(--dark);color:white;border-radius:12px}
+[hidden]{display:none!important}
+html[data-mode="demo"] .local,html[data-mode="local"] .demo{display:none!important}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e1eede;padding:17px 23px;border:1px solid #c6ddc4;border-radius:var(--radius)}
+.intro strong{font-size:17px;letter-spacing:-.25px}.intro p{font-size:14px;margin-top:3px;max-width:690px}.intro button{flex-shrink:0}
+.notice{margin:9px 3px 18px}.description strong{overflow-wrap:anywhere}
+@media(max-width:680px){.intro{flex-direction:column;align-items:start;gap:10px;padding:16px}.intro .plain{padding:8px 14px}.actions{flex-wrap:wrap}.line,.top{flex-wrap:wrap}.kpis button{white-space:normal}}
+.earlier{padding:12px 14px;margin:12px 0;border-radius:10px;background:#f3f7f0}
+.earlier summary{font-size:14px;font-weight:650;color:#175b49}
+#detail .earlier article:last-child{margin-bottom:4px}
+@media(max-width:950px){.grid{grid-template-columns:1fr}.row{grid-template-columns:64px 80px 1fr 87px 89px 12px;gap:6px}.filters{display:grid;grid-template-columns:repeat(3,1fr)}.filters input{grid-column:1/-1}}
+@media(max-width:680px){.card{padding:16px}.title{align-items:start;flex-direction:column;padding:18px 0}.top{gap:4px}.brand{font-size:18px}.tag{font-size:10px;padding:5px 7px}.row.labels,.row time,.row .arrow{display:none}.row{grid-template-columns:60px 1fr auto;padding:14px 0}.description{grid-row:2;grid-column:1/-1}.out{grid-column:3;grid-row:1}.kpis{display:grid;grid-template-columns:1fr 1fr}.filters{grid-template-columns:1fr 1fr}.filters select:last-child{grid-column:1/-1}.pair{display:block}.askline input{font-size:14px}.line h2{font-size:19px}.bar span:last-child{min-width:88px}dialog{padding:18px}}
+</style>
+
+
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#aff1be"/><path d="M10 10H26V17H10ZM10 22H19M23 22H26" fill="none" stroke="#133e39" stroke-width="3.2"/></svg>Branch Desk</div>
+<span class="tag"><span class="demo">Browser demo</span><span class="local">Local desk</span> · Fictional data</span>
+</div></header>
+<main class="wrap">
+<div class="line title"><div><small>Service overview</small><h1>Printer support</h1></div>
+<div class="actions"><button id="export" class="plain">↓ Handover</button><button id="add">＋ New ticket</button></div></div>
+<aside class="intro demo">
+<div><strong>Would you book a third visit?</strong>
+<p>Compare two repairs with Kiambu’s latest paper jam. Add a follow-up, then export the open tickets for the next shift.</p></div>
+<button class="plain" id="case" type="button" disabled>Inspect P112 ↗</button>
+</aside>
+<p class="demo hint notice">Try edits with fictional details. They stay in this tab and reset on reload. Downloaded handovers stay on your device.</p>
+<noscript><p>Enable JavaScript to explore the ticket log.</p></noscript>
+<p id="error" role="alert" hidden></p>
+<div class="grid">
+<section class="card progress"><h2>Branch activity</h2>
+<div id="kpis" class="kpis"></div>
+<div id="chart"></div>
+<p class="hint">Select a branch to see its tickets below.</p></section>
+<section class="card assistant"><div class="line"><h2>Ask the desk</h2><span class="mode" id="mode">Offline</span></div>
+<form id="ask" autocomplete="off"><div class="askline"><input id="query" required maxlength="350" aria-label="Question about tickets" placeholder="What keeps happening in Kiambu?"><button type="submit">Ask</button></div>
+<div class="examples"><button type="button">What keeps happening in Kiambu?</button><button type="button">What's still open?</button><button type="button">Site visits by branch</button><button type="button">Cost of repairs?</button></div>
+<label class="toggle local"><input type="checkbox" id="model"> Use local AI to interpret filters <span>(requires Ollama)</span></label></form>
+<div id="result" aria-live="polite"><p class="hint local">Ask about a branch, a fault or a ticket number. Open a source to check the answer against the record.</p><p class="hint demo">Pick a question or type a ticket number, branch, device or fault. The browser uses simple rules. Each result links back to the full log.</p></div>
+</section>
+</div>
+<section class="card queue" id="queue">
+<div class="line"><h2>Ticket log <span id="count"></span></h2><button type="button" class="link" id="reset">Reset filters</button></div>
+<div class="filters"><input type="search" id="search" aria-label="Search ticket log" placeholder="Search tickets or devices">
+<select id="branch" aria-label="Filter by branch"></select><select id="status" aria-label="Filter by outcome"></select><select id="topic" aria-label="Filter by fault"></select></div>
+<div class="row labels" aria-hidden="true"><span>Ticket</span><span>Branch</span><span>What happened</span><span>Outcome</span><span>Logged</span><span></span></div>
+<div id="rows"></div></section>
+<footer>Branch Desk · Printer support workshop <span><span class="local">Local SQLite database</span><span class="demo">In memory</span> · East Africa Time</span></footer>
+</main>
+<dialog id="drawer" aria-labelledby="detailTitle">
+<div class="line"><small id="crumb">Service ticket</small><button type="button" class="close" aria-label="Close ticket">×</button></div>
+<h2 id="detailTitle">New ticket</h2>
+<div id="detail"></div>
+<form id="ticket" autocomplete="off">
+<fieldset id="create"><legend>Original report</legend>
+<div class="pair"><label>Branch<select id="site" name="branch"></select></label><label>Fault<select id="fault" name="topic"></select></label></div>
+<label>Device code<input maxlength="48" name="device" placeholder="KBU-01" required></label>
+<label>Reported issue<textarea name="issue" maxlength="1000" required></textarea></label></fieldset>
+<fieldset id="change"><legend>Log an update</legend><label>Outcome<select name="status" id="state"></select></label></fieldset>
+<label>Action taken or next step<textarea name="action" maxlength="1000" required placeholder="What did you check? What still needs attention?"></textarea></label>
+<p class="hint">Use fictional details only. <span class="local">Updates stay on this computer.</span><span class="demo">Changes disappear on reload.</span></p>
+<p id="saveError" role="alert" hidden></p>
+<button id="save" type="submit">Create ticket</button>
+</form></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="seed">[{"id": "P101", "date": "2026-11-02", "branch": "Nairobi", "device": "NBO-01", "topic": "Queue", "status": "Remote", "issue": "Six jobs are stuck behind a cancelled report.", "action": "Remote support cleared the stalled report. All six jobs printed."}, {"id": "P102", "date": "2026-11-03", "branch": "Kiambu", "device": "KBU-01", "topic": "Paper jam", "status": "On site", "issue": "Tray 1 pulls in two sheets at once and jams.", "action": "A technician replaced the worn separation roller in tray 1. A 30-page test ran without a jam."}, {"id": "P103", "date": "2026-11-05", "branch": "Kisii", "device": "KSI-01", "topic": "Offline", "status": "Remote", "issue": "The printer shows as offline on both desks after a network change.", "action": "Remote support corrected the saved printer address. Both desks printed test pages."}, {"id": "P104", "date": "2026-11-09", "branch": "Kiambu", "device": "KBU-01", "topic": "Driver", "status": "Remote", "issue": "The new laptop has no option for two-sided printing.", "action": "Remote support replaced the generic driver. The operator confirmed a two-sided print."}, {"id": "P105", "date": "2026-11-10", "branch": "Nairobi", "device": "NBO-01", "topic": "Print quality", "status": "On site", "issue": "A dark stripe runs down the left edge of every page.", "action": "A technician replaced a damaged imaging drum. The operator checked five clean pages."}, {"id": "P106", "date": "2026-11-12", "branch": "Kisii", "device": "KSI-01", "topic": "Driver", "status": "Remote", "issue": "Only one workstation cuts off the bottom of A4 forms.", "action": "Remote support corrected the paper size in the driver. A sample form printed in full."}, {"id": "P107", "date": "2026-11-16", "branch": "Nairobi", "device": "NBO-01", "topic": "Queue", "status": "Remote", "issue": "The queue is stuck again after someone cancelled a large report.", "action": "Remote support cleared the failed job and verified the backlog printed. The team linked the repeat fault to P101."}, {"id": "P108", "date": "2026-11-18", "branch": "Kiambu", "device": "KBU-01", "topic": "Paper jam", "status": "On site", "issue": "Sheets enter at an angle and jam when fed from tray 2.", "action": "A technician replaced the worn feed rollers in tray 2. A 50-page test passed."}, {"id": "P109", "date": "2026-11-20", "branch": "Nairobi", "device": "NBO-01", "topic": "Offline", "status": "Remote", "issue": "The reception laptop reports the printer offline. Other desks can print.", "action": "Remote support corrected a stale printer connection on the laptop. Reception confirmed a successful print."}, {"id": "P110", "date": "2026-11-24", "branch": "Kiambu", "device": "KBU-01", "topic": "Queue", "status": "Remote", "issue": "Jobs are waiting in a paused queue after a paper refill.", "action": "Remote support resumed the queue. The operator confirmed all four waiting jobs printed."}, {"id": "P111", "date": "2026-11-26", "branch": "Kisii", "device": "KSI-01", "topic": "Print quality", "status": "Open", "issue": "Grey bands appear across the page on long print runs.", "action": "Awaiting a blank test page sample and the page count when the bands first appear."}, {"id": "P112", "date": "2026-11-30", "branch": "Kiambu", "device": "KBU-01", "topic": "Paper jam", "status": "Open", "issue": "Paper jams again halfway through a batch. The operator used both trays.", "action": "Awaiting assessment. Support requested the tray number and jam location to compare with P102 and P108."}]</script>
+<script>'use strict';
+
+// Only for the public preview. No writes to storage, APIs or model providers.
+class BranchDemo {
+  constructor(seed, now = () => new Date()) {
+    this.now = now;
+    this.branches = ['Kiambu', 'Nairobi', 'Kisii'];
+    this.topics = ['Paper jam', 'Queue', 'Offline', 'Print quality', 'Driver'];
+    this.statuses = ['Remote', 'On site', 'Open'];
+    this.rows = seed.map(t => ({
+      ...t, version: 1, history: [{at: t.date, status: t.status, action: t.action}]
+    }));
+    this.next = Math.max(...this.rows.map(t => Number(t.id.slice(1)))) + 1;
+  }
+
+  static async load() {
+    const seed = document.getElementById('seed');
+    if (seed) return new BranchDemo(JSON.parse(seed.textContent));
+    const response = await fetch('tickets.json');
+    if (!response.ok) throw Error('Missing example tickets.');
+    return new BranchDemo(await response.json());
+  }
+
+  timestamp() {
+    // Nairobi stays on UTC+3 throughout the year.
+    const eat = new Date(this.now().getTime() + 3 * 3600000);
+    return eat.toISOString().slice(0, 19) + '+03:00';
+  }
+
+  field(value, label, limit = 1000) {
+    const text = typeof value === 'string' ? value.trim() : '';
+    if (!text || text.length > limit || !/[\p{L}\p{N}]/u.test(text) ||
+        /[\p{Cf}\p{Zl}\p{Zp}\p{Cs}\x00-\x08\x0B-\x1F\x7F-\x9F]/u.test(text) ||
+        (label === 'Device' && /[\t\n]/.test(text))) {
+      throw Error(label + ' needs a short description using letters or numbers.');
+    }
+    return text;
+  }
+
+  summary({history, ...record}) {
+    return record;
+  }
+
+  detail(row) {
+    const earlier = this.rows
+      .filter(t => t.branch === row.branch && t.topic === row.topic &&
+        t.device.toUpperCase() === row.device.toUpperCase() &&
+        (t.date < row.date || (t.date === row.date && Number(t.id.slice(1)) < Number(row.id.slice(1)))))
+      .sort((a, b) => b.date.localeCompare(a.date) || Number(b.id.slice(1)) - Number(a.id.slice(1)))
+      .map(this.summary);
+    return {...row, history: row.history.map(h => ({...h})), earlier};
+  }
+
+  request(path, data) {
+    if (path === 'ask') return this.answer(data.query);
+    if (path === 'tickets' && data === undefined) {
+      return {tickets: this.rows.map(this.summary), branches: [...this.branches],
+              topics: [...this.topics], statuses: [...this.statuses]};
+    }
+    if (path === 'tickets') {
+      const {branch, topic} = data;
+      if (!this.branches.includes(branch) || !this.topics.includes(topic)) {
+        throw Error('Choose a branch and fault.');
+      }
+      const device = this.field(data.device, 'Device', 48);
+      const issue = this.field(data.issue, 'Issue');
+      const action = this.field(data.action, 'Action');
+      const at = this.timestamp(), status = 'Open';
+      const row = {id: 'P' + this.next++, date: at.slice(0, 10), branch, topic, device, issue, action,
+                   status, version: 1, history: [{at, status, action}]};
+      this.rows.push(row);
+      return this.detail(row);
+    }
+    const row = this.rows.find(t => 'tickets/' + t.id === path);
+    if (!row) throw Error('Ticket not found.');
+    if (data !== undefined) {
+      if (data.version !== row.version) throw Error('Reopen the ticket and check its latest action.');
+      if (!this.statuses.includes(data.status)) throw Error('Choose a valid outcome.');
+      const action = this.field(data.action, 'Action');
+      row.history.push({at: this.timestamp(), status: data.status, action});
+      Object.assign(row, {action, status: data.status, version: row.version + 1});
+    }
+    return this.detail(row);
+  }
+
+  answer(input) {
+    const query = input.toLowerCase().trim().replace(/[?!.]+$/, '').replace(/['’]/g, '').replace(/\s+/g, ' ');
+    const result = (text, matches = []) => ({mode:'demo', text, ids: matches.map(r => r.id)});
+    if (/\b(costs?|prices?|fees?|kes|ksh|spend|spent|money|paid|how much)\b/.test(query)) {
+      return result('The log has no prices. Check the invoices for parts, labour and travel before quoting a repair total.');
+    }
+    const one = this.rows.find(r => r.id.toLowerCase() === query);
+    if (one) return result([one.branch + ' · ' + one.status, one.issue, one.action].join('\n'), [one]);
+    if (/^p\d+$/.test(query)) return result('This ticket number is missing from the log.');
+
+    const repeat = query.match(/^what keeps happening in (kiambu|nairobi|kisii)$/);
+    const branch = this.branches.find(b => b.toLowerCase() === (repeat ? repeat[1] : query));
+    const topic = this.topics.find(t => t.toLowerCase() === query.replace(/^paper jams$/, 'paper jam'));
+    const open = /^(?:(?:what is|whats) (?:still )?)?open(?: tickets)?$/.test(query);
+    const siteVisits = query === 'site visits by branch';
+    const status = open ? 'Open' : siteVisits ? 'On site' : this.statuses.find(s => s.toLowerCase() === query);
+    const device = this.rows.find(t => t.device.toLowerCase() === query);
+    if (!branch && !topic && !status && !device) {
+      return result('Pick a question above, or enter one value such as Kiambu, P112, KBU-01 or Paper jam. Use the log filters to combine values.');
+    }
+
+    const rows = this.rows.filter(t => branch ? t.branch === branch : topic ? t.topic === topic :
+      status ? t.status === status : t.device.toLowerCase() === query);
+    const count = (key, value) => rows.filter(t => t[key] === value).length;
+    const details = [];
+    if (repeat) {
+      const most = Math.max(...this.topics.map(t => count('topic', t)));
+      if (most < 2) details.push('No fault type repeats in ' + branch + '.');
+      else for (const t of this.topics.filter(t => count('topic', t) === most)) {
+        const ids = rows.filter(r => r.topic === t).map(r => r.id);
+        details.push(t + ' · ' + most + ' of ' + rows.length + ' tickets in ' + branch + ' (' + ids.join(', ') + ').');
+      }
+    }
+    if (siteVisits) details.push(this.branches.map(b => b + ' (' + count('branch', b) + ')').join(' · '));
+    details.push(rows.length + (rows.length === 1 ? ' ticket' : ' tickets') + ' · ' +
+      count('status', 'Remote') + ' remote · ' + count('status', 'On site') + ' on site · ' + count('status', 'Open') + ' open');
+    for (const t of rows.filter(t => t.status === 'Open').slice(0, 3)) {
+      details.push(t.id + ' · ' + t.branch + ' · ' + t.action);
+    }
+    return result(details.join('\n'), rows);
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = BranchDemo;
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const node=(tag,text,cls)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el};
+const view={items:[],current:null,refs:null,busy:false,serial:0};
+const demo=document.documentElement.dataset.mode==='demo';
+const labels={'Remote':'Remote fix','Open':'Open','On site':'On site'};
+const badge=s=>node('span',labels[s]||s,'out '+({'Remote':'remote','Open':'open','On site':'site'})[s]);
+function say(msg){clearTimeout(view.timer);$('toast').textContent=msg;$('toast').hidden=false;view.timer=setTimeout(()=>$('toast').hidden=true,3500)}
+function error(msg,id='error'){$(id).hidden=!msg;$(id).textContent=msg||''}
+async function api(path,data){
+  if(demo)return view.demo.request(path,data);
+  const response=await fetch('/api/'+path,data===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json','X-Branch-Desk':'1'},body:JSON.stringify(data)});
+  const body=await response.json();
+  if(!response.ok)throw Error(body.error||'Could not load tickets.');
+  return body;
+}
+function options(id,arr,prompt,display={}){
+  const old=$(id).value;
+  $(id).replaceChildren(...arr.map(k=>new Option(display[k]||k,k)));
+  if(prompt)$(id).prepend(new Option(prompt,''));
+  if(!arr.includes(old))$(id).selectedIndex=0;else $(id).value=old;
+}
+function btn(text,fn,cls){let b=node('button',text,cls);b.type='button';b.onclick=fn;return b}
+function pick(field='',value='',jump=true){
+  for(const key of ['branch','topic','search','status'])$(key).value=key===field?value:'';
+  view.refs=null;renderRows();
+  if(jump)$('queue').scrollIntoView({block:'start'});
+}
+function overview(){
+  const items=view.items, k=$('kpis');k.replaceChildren();
+  for(const status of ['','Open','Remote','On site']){
+    const b=btn(undefined,()=>pick('status',status));
+    b.append(node('strong',items.filter(i=>!status||i.status===status).length),node('span',labels[status]||'All tickets'));
+    k.append(b);
+  }
+  $('chart').replaceChildren();
+  for(const branch of view.branches){
+    const local=items.filter(i=>i.branch===branch),opens=local.filter(i=>i.status==='Open').length;
+    const b=btn(undefined,()=>pick('branch',branch),'bar');
+    const bar=node('progress');bar.max=items.length||1;bar.value=local.length;bar.setAttribute('aria-label',branch+' share of all tickets');
+    b.append(node('strong',branch),bar,node('span',local.length+' total · '+opens+' open'));
+    $('chart').append(b);
+  }
+}
+function filtered(){
+  const s=$('search').value.trim().toLowerCase();
+  return view.items.filter(i=>(!view.refs||view.refs.includes(i.id))&&['branch','topic','status'].every(k=>!$(k).value||i[k]===$(k).value)&&
+  [i.id,i.branch,i.topic,i.issue,i.action,i.device,i.date,i.status].join(' ').toLowerCase().includes(s))
+  .sort((a,b)=>(b.status==='Open')-(a.status==='Open')||b.date.localeCompare(a.date)||Number(b.id.slice(1))-Number(a.id.slice(1)));
+}
+function renderRows(){
+  const list=filtered();$('count').textContent=list.length+' / '+view.items.length+(view.refs?' · answer sources':'');
+  $('rows').replaceChildren();
+  if(!list.length)$('rows').append(node('p','No matching tickets. Try resetting the filters.','hint'));
+  for(const t of list){
+    const b=btn(undefined,()=>details(t.id),'row'),summary=node('div',undefined,'description');
+    summary.append(node('strong',t.topic+' · '+t.device),node('span',t.issue));
+    b.append(node('span',t.id,'code'),node('span',t.branch),summary,badge(t.status),node('time',t.date),node('span','›','arrow'));
+    $('rows').append(b);
+  }
+}
+async function refresh(){
+  const all=await api('tickets');
+  view.items=all.tickets;view.branches=all.branches;
+  options('branch',all.branches,'All branches');options('status',all.statuses,'All outcomes',labels);options('topic',all.topics,'All faults');
+  options('site',all.branches);options('fault',all.topics);options('state',all.statuses,null,labels);
+  $('export').disabled=$('add').disabled=false;
+  overview();renderRows();error('');
+}
+for(const k of ['branch','status','topic','search'])$(k).addEventListener('input',renderRows);
+$('reset').onclick=()=>pick('','',false);
+$('export').onclick=()=>{
+ const rows=filtered();
+ if(!rows.length){say('There are no matching tickets to export.');return}
+ const lines=['BRANCH DESK   /   SHIFT HANDOVER','Practice data only · '+new Date().toLocaleString('en-GB',{timeZone:'Africa/Nairobi'})+' EAT',
+ rows.length+' matching tickets, '+rows.filter(r=>r.status==='Open').length+' open',''];
+ for(const r of rows)lines.push([r.id,r.branch,r.device,r.topic,labels[r.status],r.date].join('  /  '),r.issue,'Latest action: '+r.action,'');
+ const anchor=node('a');const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ anchor.download='Branch Desk handover.txt';anchor.href=url;document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),10000)
+};
+$('ask').onsubmit=async e=>{
+ e.preventDefault();const id=++view.serial;
+ const q=$('query').value.trim(),panel=$('result');if(!q)return;
+ panel.replaceChildren(node('p','Looking through the log…'));$('mode').textContent='Checking';
+ try{
+   const res=await api('ask',{query:q,use_model:$('model').checked});
+   if(view.serial!==id)return;
+   $('mode').textContent={demo:'Rules',offline:'Offline',ollama:'Local AI',fallback:'Offline fallback'}[res.mode];
+   panel.replaceChildren(node('p',res.text));
+   if(res.ids.length){
+     const refs=node('div',undefined,'sources');
+     for(const key of res.ids.slice(0,10))refs.append(btn(key,()=>details(key)));
+     refs.append(btn('View all '+res.ids.length+' in log',()=>{pick();view.refs=res.ids;renderRows()}));
+     panel.append(refs)
+   }
+ }catch(err){if(view.serial===id){panel.replaceChildren(node('p',err.message));$('mode').textContent='Try again'}}
+};
+for(const b of document.querySelectorAll('.examples button'))b.onclick=()=>{$('query').value=b.textContent;$('ask').requestSubmit()};
+async function details(id){
+ if(view.busy)return;
+ view.busy=true;
+ try{
+  const t=id?await api('tickets/'+id):null;
+  view.current=t;$('ticket').reset();error('','saveError');$('detail').replaceChildren();
+  $('create').disabled=$('create').hidden=Boolean(t);$('change').disabled=$('change').hidden=!t;
+  $('crumb').textContent=t?t.id+' / '+t.branch+' / '+t.device:'New report';
+  $('detailTitle').textContent=t?t.topic:'New ticket';
+  $('save').textContent=t?'Save update':'Create ticket';
+  if(t){
+    $('state').value=t.status;
+    $('detail').append(node('p',t.issue),node('p','History · newest first','hint'));
+    for(const h of t.history.slice().reverse()){
+      let a=node('article');a.append(badge(h.status),node('span','  '+h.at.replace('T',' ').replace('+03:00',' EAT'),'hint'),node('p',h.action));$('detail').append(a);
+    }
+    if(t.earlier?.length){
+      const panel=node('details',undefined,'earlier');
+      panel.open=t.status==='Open';
+      panel.append(node('summary','Earlier '+t.topic.toLowerCase()+' reports on '+t.device+' ('+t.earlier.length+')'));
+      for(const r of t.earlier){
+        const ref=node('article');
+        ref.append(node('strong',r.id+' · '+r.date+' · '+labels[r.status]),node('p',r.issue),node('p',r.action));
+        panel.append(ref);
+      }
+      $('detail').append(panel);
+    }
+  }
+  $('drawer').showModal();$('drawer').scrollTop=0;
+ }catch(e){error(e.message)}finally{view.busy=false}
+}
+$('add').onclick=()=>details(null);
+document.querySelector('.close').onclick=()=>{if(!view.busy)$('drawer').close()};
+$('drawer').oncancel=e=>{if(view.busy)e.preventDefault()};
+$('ticket').onsubmit=async e=>{
+  e.preventDefault();if(view.busy)return;view.busy=true;$('save').disabled=true;error('','saveError');
+  const t=view.current, payload=Object.fromEntries(new FormData(e.target));
+  if(t)payload.version=t.version;
+  try{
+    const saved=await api(t?'tickets/'+t.id:'tickets',payload);
+    $('drawer').close();view.serial++;$('result').replaceChildren(node('p','The log changed. Ask again for an updated answer.','hint'));$('mode').textContent='Ready';
+    pick('','',false);say(saved.id+(demo?' updated in this tab':' saved'));
+    try{await refresh()}catch{error('Saved. Reload this page to refresh the ticket list.')}
+  }catch(err){error(err.message,'saveError')}finally{view.busy=false;$('save').disabled=false}
+};
+async function boot(){
+  $('add').disabled=$('export').disabled=true;
+  const controls=document.querySelectorAll('#ask button, #query');
+  controls.forEach(el=>el.disabled=true);
+  if(demo){
+    $('mode').textContent='Rules';
+    view.demo=await BranchDemo.load();
+    $('case').onclick=()=>details('P112');
+    $('case').disabled=false;
+  }
+  await refresh();
+  controls.forEach(el=>el.disabled=false);
+}
+boot().catch(()=>error(demo
+  ? 'The practice records could not load. Use the hosted demo or open the standalone copy.'
+  : 'Start Branch Desk and open the local address in its window.'));
+</script>
+</body></html>
